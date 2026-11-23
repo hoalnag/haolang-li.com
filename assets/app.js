@@ -617,7 +617,8 @@ function renderLockScreen(view, opts, onOpen) {
 // WRITINGS — one entry per piece; the feed sorts newest first by `at`, so a
 // new piece only needs its date. `body` is plain text: a blank line starts a
 // new paragraph, a line starting "## " is a subheading, "> " a pull quote
-// (inline <em>/<a> are fine), a lone "***" a scene break, "### " a sub-subheading, "![caption](src)" a
+// (inline <em>/<a> are fine), a lone "***" a scene break, a lone "…" a held
+// beat and "[[GAP]]" a page of silence, "### " a sub-subheading, "![caption](src)" a
 // figure, lines starting "• " a bullet list, and a lone "---" line ends the
 // text: everything after it (notes, references) is set small, links live.
 // `dek` is the one-line standfirst under the title; `tags` build the filter
@@ -635,6 +636,180 @@ const essay = (title, at, o) => {
 const LANG_LABEL = { en: "English", zh: "中文" };
 const LANG_ATTR = { en: "en", zh: "zh-CN" };
 const WRITINGS = [
+  essay("Huan Wondered Where Pad Thai Had Gone", "2026-11-23T00:00", {
+    tags: ["Fiction"],
+    body: `The sprinkler is designed to wash the entire room down to every corner in case of fire, he thought. Huan stood in the living room of their one-bedroom apartment. The sound of water came from inside the bedroom. It came so hard it beat against the windows in heavy thuds. It was the apartment roaring, in a voice of its own.
+
+Huan wondered where Pad Thai had gone.
+
+Pad Thai was their cat, a white Maine Coon. They were planning a party for her third birthday on July 24th, two weeks away. They would each invite their own friends, and the friends had all been given titles: Pad Thai's big aunt, second aunt, uncles, and godfather and mothers. But it was hard to decide whose side to invite from, since the in-laws didn't really know each other.
+
+They had named the cat after Tao's favorite food in New York.
+
+Soaked through, Huan kept looking for the cat. He found her at last in a corner of the balcony, inside a ski bag. You're a smart little cat, he said. Half her body had been stained black by the water.
+
+The water had started to spread to the rug, the bottom of the couch, the guitar amp. Huan held Pad Thai in both hands. She couldn't stop shaking. Through her fur he could feel her chest jumping against his palms. The last time her heart had beaten this fast was when they first gave her a bath. Huan noticed he was still barefoot. To not get electrocuted, he went to the door and switched off the breaker.
+
+The door opened and pushed Huan behind it. A repairman came in, in a blue shirt and work pants. It had always made Huan uneasy that these men had a master key to every apartment in the building, but there was no time to think about that now.
+
+What exploded? the repairman asked. The sprinkler in the bedroom, Huan said. The repairman rushed in, and Huan couldn't help laughing a little. He knew he shouldn't laugh at a moment like this. But on the phone, in a panic, he had told them My bedroom exploded, and now it struck him as funny.
+
+Huan stood by the couch, as if he had seen this eruption coming for a long time. Firefighters and repairmen came and went. Every so often someone asked him, Do you want to keep this? He said no. Not the blackened rug, not the mattress, not the quilt.
+
+Just as well, he thought. He had never liked that pale red rug with the flowers on it. The pile was long and held the dust, and he could run the vacuum over it again and again and never get it clean. The mattress was queen sized. Tao had proposed many times she wanted something bigger. Get a king, then, he thought. Back when they still liked to sleep holding each other, the bed had been big enough. Then at some point, he couldn't say when, holding each other meant bone pressing against bone, and neither of them could sleep. The bed got small.
+
+Just as well to throw away their quilt, he thought. Every morning Tao complained he'd stolen it in the night. From now on, they could get two small ones. One for each.
+
+More people came in, some of them from the management office. They told Huan that over the next week the building would take responsibility for replacing all the wooden floors and repainting the walls. Any personal belongings that had been damaged were not their responsibility.
+
+Huan watched the crowd walk back and forth in their boots, and he thought of how, once he had his shoes on to go out, Tao never let him step back onto the floor.
+
+Tao pushed open the door. Are you OK? Your face, your neck. Did Pad Thai do that? Where is Pad Thai? she asked. Huan looked down at the claw marks bleeding on his neck and chest, and only then did he feel them. Take a picture of my face, he said. Tao held up her phone and took one, and laughed a little. Huan looked at his blackened face in the picture. Free smoky eye, he said.
+
+Tao came out of the bedroom. My clothes are all soaked, she said. We'll have to dry-clean all of it. Imagine the price, she said.
+
+Huan knew what the clothes on her rack cost. The rack stood beside the bed that was no longer there. He had never even seen her wear most of them out. Whenever Tao bought a new dress or jacket, she asked if he wanted to see her in it. Sometimes Huan was jealous of her taste and said he didn't. When that happened, she would show them to him anyway.
+
+Now Tao was crying over her soaked clothes. They were her collection, and she loved them. Huan thought of his photography gear and understood. He put his arms around her. Tao didn't put hers around him.
+
+After hours of noise the apartment went quiet. The air still smelled of rust. Two fans for drying it out, one in the living room and one in the bedroom, roared loud enough to hurt. Three huge trash bins stood by the door, full of things the water had ruined and things the two of them had dug out of closets and didn't want anymore.
+
+Everything they owned was piled in the middle of the living room. There was hardly anywhere to put your feet. They counted. Between them they had twelve suitcases, and every one had gotten wet, which meant everything inside had to come out and be checked, and all the clothes washed. They had lived here almost three years. It was the first time they had taken everything out of the closets.
+
+I never knew we had so much stuff we didn't want, Huan said. We might as well throw it all out at once.
+
+The living room was the reason they had taken the place together. Two people sleeping in one bed bought you a living room. In New York, that was a good deal.
+
+They split the rent down the middle. Tao worked in investment banking, and half the rent was nothing to her. Huan lived on what he got paid for his writing, and when the money came depended on when an editor remembered him. In three years, they had thrown parties in the living room. Huan counted. Seven times, maybe eight. Most nights Tao didn't get home until after midnight, and Huan left the living room light on for her before he went to bed. Pad Thai's birthday party was supposed to be here too.
+
+I called Lu. She has spare rooms. We can stay with her for a few days, Tao said. Pad Thai can't stay wet like this, she'll catch a cold. I'll take her to Lu's first and give her a bath. I can't stand it here. Her eyes were swollen.
+
+I'll keep cleaning up, Huan said. I'll leave when it gets dark. Text me Lu's address.
+
+The familiar apartment had turned strange on him. On the kitchen counter he saw the coffee machine he had given Tao, and he was glad the water hadn't gotten to it. But what difference did it make? Huan hardly drank coffee, and Tao no longer seemed to have the time or the heart for it. The machine had become an ornament, collecting dust.
+
+In another corner lay a black shoulder bag. Tao had bought it for him at a department store in Berlin called KaDeWe. It used to be dark green.
+
+Huan sat on the bedroom floor and cried for a while. Then he saw an unopened box of condoms on the floor. One of the repairmen must have found it while moving things. His face went hot, and he couldn't cry anymore. He wiped the water off the plastic with the corner of his shirt. Probably expired, he thought. He turned it over. Good for five years.
+
+He washed his face with cleanser. It didn't seem to help. His face was still black. He asked an AI what the black stuff might be and learned that it was probably rust that turns black where there's no air, and bacteria that live for years in water that never moves.
+
+Splashing warm water on his face, he remembered the moment the sprinkler exploded, and the water came down on him. He had never imagined water could be so frightening. It seemed so harmless. His mother was always telling him to drink more of it. He used to think well of water.
+
+When he dried his face he could smell the cleanser, something faintly fresh, and then underneath it the same smell as before: rotten eggs, and something like a coin held too long in your mouth. It had gotten into his hair.
+
+***
+
+Huan woke early in a room with a big bed. Tao was still asleep beside him. Pad Thai climbed onto the bed and licked his cheek with her rough tongue. She was all white again. She looked well rested.
+
+He got up and went out into Lu's living room. He had come in too late the night before to notice the window at the end of the room, glass from floor to ceiling, six meters high. He walked toward it slowly. His legs shook a little. He was afraid of heights. Looking down, he saw that the building stood at the very middle of the north end of Central Park, and below him was the whole park, people crawling over the lawns like ants. Someone had already put down picnic blankets this early. One, two, three, four, five, six, seven, Huan murmured, counting the families scattered on the grass.
+
+He stepped back from the window. Pad Thai lay at his feet in the sun. The sun had just come out of the clouds. It hit the crystal chandelier first, scattering spots of light across Lu's ceiling, and then came down, one level at a time. Huan was barefoot. The floor was warm. He couldn't tell if it was the sun, or heating under the marble.
+
+Morning, Huan.
+
+Huan jumped. Lu was standing at the elevator in the living room, in workout clothes, holding two bottles of water.
+
+Want one? Lu said.
+
+Sure, Huan said.
+
+She tossed him one. Want to play golf? Or pickleball? It's downstairs, Lu said.
+
+Nah, thanks. I think I'm going back to bed, Huan said. By the way, your shower head is amazing.
+
+Lu laughed and pointed at her lower eyelid. Your eyes, she said. The black is still there.
+
+Huan turned toward the mirror as the elevator dinged.
+
+Looks good though, Lu said. Come down if you want. Fifth floor. I think badminton and pickleball are kind of transferable.
+
+Huan waved goodbye. It was his first time at Lu's. He noticed there was another large space on the far side of the apartment. One, two, three, four, five. There were five more rooms over there.
+
+That night, Lu introduced Huan and Tao to her boyfriend, Mikhail. He's from Russia, Lu said. You can call him Mike. He lives here with me now, Lu said.
+
+Privet, Huan said. It was the only Russian he knew. He had learned it from a Ukrainian friend.
+
+The four of them ordered Japanese food from downstairs. Lu insisted on paying. To say thank you, Huan ordered fruit and Diet Cokes.
+
+Lu says you're a writer? Mike asked.
+
+Yes. I'm working on a feature script, Huan said.
+
+What's it about? Mike asked.
+
+A Chinese gypsy-cab driver, Huan said. I put interviews with drivers in with the fiction.
+
+The four of them talked about art for a while. I like to start from something with a strong material base, Huan said. Something raw I can just take from life, observe from the world. Fiction or nonfiction, I don't really care. I don't have many stories of my own. I had a lucky childhood. Loving parents, all of that.
+
+That's so lucky, a smooth childhood like that, Lu said. I envy you.
+
+Artists don't have to create out of pain, Tao said.
+
+Nothing? I don't believe it, Mike said. There's got to be something personal worth telling.
+
+Well, Huan said. I'm going to write a short prose piece about me and my grandma. When I was a kid, I hated my grandma.
+
+Why? Lu asked.
+
+When I was in primary school, everyone walked to school on their own, Huan said. Everyone except me. My grandma insisted on taking me. She was sure I'd get hit by a car. She's from Northeast China, and my dad hates his hometown. He thinks people up there are frivolous. I don't know. I wasn't a good kid, and it's faded now, so don't judge me too hard. One day it was just the two of us at home. I can't remember what started it. I pushed her, and her head hit the heating pipe, and hot water leaked out. My mind went blank. For about twenty minutes she didn't know who I was, or remember my father's name. She was fine in the end. I love her more than anyone now.
+
+You never told me that, Tao said.
+
+I was going to show you the piece, Huan said.
+
+For prose you could do something creative, Lu said. When you get to the part where your mind went blank, you could just leave the whole page blank.
+
+They kept talking and moved to the kitchen. The four of them stood under the range hood and smoked and drank too much of Lu's parents' wine, and the talk went from materialism to communism to Arendt and Benjamin. Pad Thai came into the kitchen, couldn't stand the smoke, and left.
+
+Wait, you guys, Pad Thai looks like Mike, Tao said.
+
+Hey, you said she looked like me, Huan said.
+
+I think she looks more like Mike. Don't you see it? The eyes especially, Tao said.
+
+Huan left the conversation at eleven. He was too tired.
+
+Huan woke in a room he didn't know. Cardboard boxes were stacked everywhere. One hadn't been taped shut, and the corner of a picture frame stuck out. The air smelled of glue. He got up and went to the window. Outside was not the park but uptown, one building after another. He had slept on the other side of the building.
+
+He went down the hall and opened the door to the room where they had slept before. Tao was asleep in her clothes, Pad Thai curled at her feet. She heard him and opened her eyes.
+
+Where did you go last night? Tao asked.
+
+I slept in another room, Huan said.
+
+Finally nobody stealing my cover, Tao said. I slept so well, Tao said.
+
+Huan said he had too.
+
+***
+
+The strawberries in the fridge had gone moldy.
+
+The building had worked fast. The new floors were in, the walls repainted. The smell of paint met them at the door. Everything was clean. The furniture was back where it belonged, and the framed photo of Yoko Ono and John Lennon was hanging in its old place, as if nothing had ever happened.
+
+Pad Thai put her head out of the carrier, carefully, and sniffed at the new floor.
+
+Let's get a new mattress, Tao said. A king.
+
+Huan took a tape measure from the toolbox, and they each held one end. Sixty inches this way, eighty that way, Huan said. We'll need a new bed frame too.
+
+Tao looked at the numbers on the tape. When's the lease up? she asked.
+
+Next renewal's in September, Huan said.
+
+Then let's not buy one yet, Tao said.
+
+…
+
+…
+
+[[GAP]]
+
+Huan said OK. Tao let go, and the tape snapped back into his hand.
+
+It was getting dark. Across the street the lights came on in the windows, one after another. Huan went to the bedroom window and pulled the curtain down. When it fell, a wide black water stain appeared over one corner.`,
+  }),
   essay("Drive His Car", "2026-09-21T00:00", {
     tags: ["Fiction"],
     lang: "en",
@@ -2542,6 +2717,8 @@ function essayBlocksHtml(text, notes) {
     const t = b.trim();
     if (t.startsWith("## ")) return `<h2 class="es-h">${t.slice(3)}</h2>`;
     if (t === "***") return `<div class="es-break" role="separator" aria-hidden="true">＊</div>`;
+    if (t === "…") return `<p class="es-beat">…</p>`;
+    if (t === "[[GAP]]") return `<div class="es-gap" aria-hidden="true"></div>`;
     if (t.startsWith("### ")) return `<h3 class="es-h3">${t.slice(4)}</h3>`;
     if (t.startsWith("> ")) return `<blockquote class="es-quote">${t.replace(/^>\s?/gm, "")}</blockquote>`;
     // one image per line; several lines in one block sit side by side
