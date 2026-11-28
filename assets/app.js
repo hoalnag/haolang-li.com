@@ -1466,7 +1466,12 @@ window.addEventListener("popstate", () => {
 });
 
 /* ================= state ================= */
+// JFK, JFK has its own site now (the fundraising page at /jfk-jfk/), so
+// opening it leaves the Finder UI altogether instead of rendering in it.
+const JFK_SITE = "/jfk-jfk/";
+const isJfkNode = n => Boolean(n && n.name === "JFK, JFK" && n.parent && n.parent.name === "FILMS");
 let cwd = initialNodeFromLocation();  // current folder — from the URL, when it names a section
+if (isJfkNode(cwd)) { location.replace(JFK_SITE); cwd = ROOT; }   // an old /films/jfk-jfk link
 let history = [], future = [];  // navigation stacks
 let view = "icon";              // 'icon' | 'list'
 let selection = new Set();      // of nodes
@@ -1758,6 +1763,7 @@ function track(event, data) {
 /* ================= navigation ================= */
 function navigate(node, { record = true } = {}) {
   if (node === cwd) return;
+  if (isJfkNode(node)) { track("jfk-site-open"); location.assign(JFK_SITE); return; }
   if (record) { history.push(cwd); future = []; }
   cwd = node;
   selection.clear(); anchorIndex = -1;

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JFK, JFK · A short film</title>
+<meta name="description" content="JFK, JFK (肯尼迪，肯尼迪) is a narrative short about an unlicensed cab driver in Flushing, Queens, and the day he brings his son along. Shooting March 2027. Support the film.">
+<meta property="og:title" content="JFK, JFK · A short film by Haolang Li">
+<meta property="og:description" content="An unlicensed cab driver in Flushing, Queens, brings his nine-year-old son along for a day. Shooting March 2027. Support the film.">
+<meta property="og:image" content="https://haolang-li.com/jfk-jfk/pitchdeck/images/cast/cover-key.jpg">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;800;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<script>
+  /* Same counting rules as the main site: ?notrack opts this browser out,
+     ?track opts it back in, and nothing but the live site is ever counted. */
+  (function () {
+    try {
+      if (/[?&]notrack\b/.test(location.search)) localStorage.setItem("umami.disabled", "1");
+      else if (/[?&]track\b/.test(location.search)) localStorage.removeItem("umami.disabled");
+      if (!/(^|\.)haolang-li\.com$/.test(location.hostname)) localStorage.setItem("umami.disabled", "1");
+    } catch (e) {}
+  })();
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a2350b53-7bd0-4faa-8008-d19a5c22c1fc"></script>
+<style>
+:root {
+  --bg: #0b0b0a;
+  --fg: #f3f0ea;
+  --line: #f3f0ea;
+  --ghost: rgba(243, 240, 234, .11);
+  --muted: rgba(243, 240, 234, .62);
+  --amber: #e9a23b;
+  --head: "Inter Tight", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter Tight", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --pad: 16px;
+  --frame: 1px solid var(--line);
+  color-scheme: dark;
+}
+:root[lang="zh"] { --body: "Noto Sans SC", "PingFang SC", "Inter Tight", sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-weight: 300; font-size: 16px; line-height: 1.55; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:root[lang="en"] .zh, :root[lang="zh"] .en { display: none !important; }
+
+/* ---------- frame + ghost column grid ---------- */
+.frame { position: relative; margin: var(--pad); border: var(--frame); min-height: calc(100vh - 2 * var(--pad)); }
+.ghost { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: repeat(6, 1fr); z-index: 0; }
+.ghost i { border-right: 1px solid var(--ghost); }
+.ghost i:last-child { border-right: 0; }
+.frame > *:not(.ghost) { position: relative; z-index: 1; }
+
+/* ---------- mono labels ---------- */
+.label { font-family: var(--mono); font-size: 11.5px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+:root[lang="zh"] .label .zh { letter-spacing: .3em; font-family: var(--body); font-weight: 400; }
+
+/* ---------- top bar ---------- */
+.bar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: auto 1fr auto; align-items: stretch; border-bottom: var(--frame); background: rgba(11, 11, 10, .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.logo { display: flex; align-items: center; padding: 0 16px; border-right: var(--frame); font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .12em; text-decoration: none; white-space: nowrap; }
+.route { display: flex; align-items: center; gap: 12px; padding: 0 18px; min-width: 0; }
+.route .end { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; color: var(--muted); white-space: nowrap; }
+.route .track { position: relative; flex: 1; height: 1px; background: var(--ghost); min-width: 40px; }
+.route .done { position: absolute; left: 0; top: 0; height: 1px; width: var(--p, 0%); background: var(--line); }
+.route .plane { position: absolute; top: 50%; left: var(--p, 0%); width: 15px; height: 15px; transform: translate(-50%, -50%) rotate(90deg); fill: var(--amber); }
+.tools { display: flex; align-items: stretch; }
+.lang { display: flex; border-left: var(--frame); }
+.lang button { appearance: none; border: 0; background: none; color: var(--muted); font: 500 11.5px var(--mono); letter-spacing: .1em; padding: 0 12px; cursor: pointer; }
+.lang button[aria-pressed="true"] { color: var(--fg); }
+.lang button + button { border-left: 1px solid var(--ghost); }
+.cta { display: flex; align-items: center; gap: 10px; padding: 15px 18px; border-left: var(--frame); background: var(--fg); color: var(--bg); font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.cta:hover { background: var(--amber); }
+:root[lang="zh"] .cta { font-family: var(--body); letter-spacing: .2em; }
+
+/* ---------- hero ---------- */
+.hero-title { padding: clamp(28px, 6vw, 72px) clamp(16px, 2.4vw, 32px) clamp(18px, 3vw, 36px); border-bottom: var(--frame); }
+.hero-title h1 { margin: 0; font-family: var(--head); font-weight: 900; font-size: clamp(64px, 17.6vw, 300px); line-height: .8; letter-spacing: -.055em; padding-bottom: .1em; }
+.hero-title h1 span { display: inline-block; }
+.hero-meta { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: var(--frame); }
+.hero-meta > div { padding: 16px clamp(16px, 2vw, 24px); border-right: var(--frame); }
+.hero-meta > div:last-child { border-right: 0; }
+.hero-meta .zhname { grid-column: span 2; font-family: "Noto Sans SC", sans-serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: .12em; line-height: 1.2; }
+.hero-meta .by { grid-column: span 2; }
+.hero-meta .status { grid-column: span 2; display: flex; align-items: center; gap: 10px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 0 rgba(233, 162, 59, .6); animation: pulse 2.2s infinite; flex: none; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(233, 162, 59, 0); } 100% { box-shadow: 0 0 0 0 rgba(233, 162, 59, 0); } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+.v { display: block; margin-top: 6px; font-size: 15px; font-weight: 400; color: var(--fg); letter-spacing: 0; text-transform: none; font-family: var(--body); }
+.hero-img { position: relative; border-bottom: var(--frame); overflow: hidden; aspect-ratio: 21 / 9; background: #111; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero-img figcaption { position: absolute; left: 16px; bottom: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; color: rgba(243, 240, 234, .78); text-transform: uppercase; }
+
+/* ---------- sections ---------- */
+section { border-bottom: var(--frame); }
+.sec { display: grid; grid-template-columns: repeat(6, 1fr); }
+.sec-head { grid-column: span 2; padding: 22px clamp(16px, 2vw, 24px); border-right: var(--frame); }
+.sec-head .num { font-family: var(--mono); font-size: 12px; color: var(--amber); letter-spacing: .1em; }
+.sec-head h2 { margin: 10px 0 0; font-family: var(--head); font-weight: 800; font-size: clamp(30px, 3.4vw, 52px); line-height: .95; letter-spacing: -.035em; }
+:root[lang="zh"] .sec-head h2 { font-family: "Noto Sans SC", sans-serif; font-weight: 900; letter-spacing: .02em; line-height: 1.1; }
+.sec-body { grid-column: span 4; padding: 22px clamp(16px, 2.4vw, 32px) 30px; }
+.lead { margin: 0; font-size: clamp(21px, 2.1vw, 30px); line-height: 1.3; font-weight: 300; letter-spacing: -.012em; max-width: 30em; text-wrap: pretty; }
+:root[lang="zh"] .lead { font-size: clamp(19px, 1.8vw, 26px); line-height: 1.6; letter-spacing: .02em; }
+.body { margin: 18px 0 0; max-width: 38em; color: var(--muted); font-size: 16px; line-height: 1.7; text-wrap: pretty; }
+.body + .body { margin-top: 10px; }
+
+/* fact strip */
+.facts { display: grid; grid-template-columns: repeat(6, 1fr); border-top: var(--frame); }
+.facts > div { padding: 14px clamp(16px, 2vw, 24px) 16px; border-right: var(--frame); }
+.facts > div:last-child { border-right: 0; }
+
+/* stills */
+.stills { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: clamp(220px, 30vw, 460px); border-top: var(--frame); }
+.stills figure { margin: 0; border-right: var(--frame); overflow: hidden; }
+.stills figure:last-child { border-right: 0; }
+.stills img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.stills figure:hover img { transform: scale(1.03); }
+
+/* why: numbers */
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 26px; border: var(--frame); }
+.nums > div { padding: 16px 18px; border-right: var(--frame); }
+.nums > div:last-child { border-right: 0; }
+.nums b { display: block; font-family: var(--head); font-weight: 900; font-size: clamp(44px, 5vw, 76px); line-height: .9; letter-spacing: -.05em; }
+
+/* team */
+.team { display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--frame); }
+.person { border-right: var(--frame); display: flex; flex-direction: column; }
+.person:last-child { border-right: 0; }
+.person .ph { aspect-ratio: 4 / 5; overflow: hidden; border-bottom: var(--frame); background: #151514; }
+.person .ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); transition: filter .6s; }
+.person:hover .ph img { filter: none; }
+.person .txt { padding: 16px clamp(16px, 2vw, 22px) 20px; flex: 1; display: flex; flex-direction: column; }
+.person h3 { margin: 8px 0 0; font-family: var(--head); font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -.03em; }
+.person p { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.person .more { margin-top: auto; padding-top: 16px; }
+.arrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.arrow:hover { color: var(--amber); border-color: var(--amber); }
+
+/* support */
+.goal { display: grid; grid-template-columns: repeat(6, 1fr); border-top: var(--frame); }
+.goal .amt { grid-column: span 3; padding: 22px clamp(16px, 2.4vw, 32px); border-right: var(--frame); }
+.goal .amt b { display: block; margin-top: 10px; font-family: var(--head); font-weight: 900; font-size: clamp(72px, 11vw, 190px); line-height: .82; letter-spacing: -.06em; color: var(--amber); }
+.goal .amt p { margin: 16px 0 0; color: var(--muted); max-width: 30em; font-size: 15px; }
+.goal .uses { grid-column: span 3; display: grid; grid-template-rows: repeat(4, 1fr); }
+.goal .uses > div { display: grid; grid-template-columns: 44px 1fr; gap: 0 10px; align-items: baseline; padding: 16px clamp(16px, 2vw, 24px); border-bottom: var(--frame); }
+.goal .uses > div:last-child { border-bottom: 0; }
+.goal .uses i { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: var(--amber); }
+.goal .uses b { font-weight: 500; font-size: 18px; letter-spacing: -.01em; }
+.goal .uses span { grid-column: 2; color: var(--muted); font-size: 14px; }
+.donate { display: grid; grid-template-columns: repeat(6, 1fr); border-top: var(--frame); }
+.donate .box { grid-column: span 4; padding: 26px clamp(16px, 2.4vw, 32px) 30px; border-right: var(--frame); }
+.donate .side { grid-column: span 2; padding: 26px clamp(16px, 2vw, 24px) 30px; }
+.donate h3 { margin: 0; font-family: var(--head); font-weight: 800; font-size: clamp(28px, 3vw, 44px); line-height: 1; letter-spacing: -.035em; }
+:root[lang="zh"] .donate h3 { font-family: "Noto Sans SC", sans-serif; font-weight: 900; letter-spacing: .02em; }
+#donate-embed { margin-top: 20px; min-height: 200px; border: 1px dashed rgba(243, 240, 234, .45); display: grid; place-items: center; text-align: center; padding: 24px; }
+#donate-embed.filled { border: 0; padding: 0; display: block; min-height: 0; }
+.soon { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.soon b { display: block; margin-bottom: 8px; color: var(--fg); font-weight: 500; }
+.fiscal { margin: 18px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); max-width: 46em; }
+.side ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: var(--frame); }
+.side li { padding: 12px 0; border-bottom: 1px solid var(--ghost); font-size: 14.5px; }
+.side li b { display: block; font-weight: 500; font-size: 15.5px; }
+.side li span { color: var(--muted); font-size: 13.5px; }
+
+/* timeline */
+.time { display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--frame); }
+.time > div { position: relative; padding: 30px clamp(16px, 2vw, 24px) 22px; border-right: var(--frame); }
+.time > div:last-child { border-right: 0; }
+.time > div::before { content: ""; position: absolute; left: clamp(16px, 2vw, 24px); top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); }
+.time > div.now::before { background: var(--amber); border-color: var(--amber); }
+.time b { display: block; margin-top: 8px; font-family: var(--head); font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -.025em; }
+:root[lang="zh"] .time b { font-family: "Noto Sans SC", sans-serif; font-weight: 700; letter-spacing: .04em; }
+.time p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+
+/* footer */
+footer { display: grid; grid-template-columns: repeat(6, 1fr); }
+footer > * { padding: 18px clamp(16px, 2vw, 24px); border-right: var(--frame); }
+footer > *:last-child { border-right: 0; }
+footer .big { grid-column: span 3; font-family: var(--head); font-weight: 900; font-size: clamp(40px, 6vw, 96px); line-height: .85; letter-spacing: -.055em; }
+footer nav { grid-column: span 3; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; }
+footer nav a { display: flex; align-items: flex-end; padding: 18px clamp(16px, 2vw, 24px); border-right: var(--frame); text-decoration: none; font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; min-height: 96px; }
+footer nav a:last-child { border-right: 0; }
+footer nav a:hover { background: var(--fg); color: var(--bg); }
+.legal { padding: 10px var(--pad) 18px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: rgba(243, 240, 234, .45); text-transform: uppercase; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- narrow ---------- */
+@media (max-width: 900px) {
+  .ghost { grid-template-columns: repeat(2, 1fr); }
+  .ghost i:nth-child(n+3) { display: none; }
+  .route { display: none; }
+  .bar { grid-template-columns: auto 1fr auto; }
+  .hero-meta { grid-template-columns: 1fr 1fr; }
+  .hero-meta .zhname { grid-column: 1 / -1; border-right: 0; border-bottom: var(--frame); }
+  .hero-meta .by { grid-column: 1; }
+  .hero-meta .status { grid-column: 2; border-right: 0; }
+  .hero-img { aspect-ratio: 4 / 3; }
+  .sec { grid-template-columns: 1fr; }
+  .sec-head { grid-column: 1; border-right: 0; border-bottom: var(--frame); }
+  .sec-body { grid-column: 1; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts > div { border-bottom: var(--frame); }
+  .facts > div:nth-child(2n) { border-right: 0; }
+  .facts > div:nth-last-child(-n+2) { border-bottom: 0; }
+  .stills { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
+  .stills figure { aspect-ratio: 4 / 3; }
+  .stills figure:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; border-right: 0; border-bottom: var(--frame); }
+  .team { grid-template-columns: 1fr; }
+  .person { border-right: 0; border-bottom: var(--frame); display: grid; grid-template-columns: 38% 1fr; }
+  .person:last-child { border-bottom: 0; }
+  .person .ph { border-bottom: 0; border-right: var(--frame); aspect-ratio: auto; min-height: 100%; }
+  .goal, .donate { grid-template-columns: 1fr; }
+  .goal .amt, .donate .box { grid-column: 1; border-right: 0; border-bottom: var(--frame); }
+  .goal .uses, .donate .side { grid-column: 1; }
+  .time { grid-template-columns: 1fr 1fr; }
+  .time > div:nth-child(2) { border-right: 0; }
+  .time > div:nth-child(-n+2) { border-bottom: var(--frame); }
+  footer { grid-template-columns: 1fr; }
+  footer .big { grid-column: 1; border-right: 0; border-bottom: var(--frame); }
+  footer nav { grid-column: 1; }
+}
+@media (max-width: 520px) {
+  :root { --pad: 10px; }
+  .logo { padding: 0 12px; font-size: 12px; }
+  .lang button { padding: 0 9px; }
+  .cta { padding: 13px 12px; font-size: 11px; letter-spacing: .1em; }
+  .cta .ar { display: none; }
+  .nums b { font-size: 40px; }
+  .nums > div { padding: 12px; }
+  .person { grid-template-columns: 1fr; }
+  .person .ph { border-right: 0; border-bottom: var(--frame); aspect-ratio: 4 / 3; }
+  .person .ph img { object-position: 50% 25%; }
+  .time { grid-template-columns: 1fr; }
+  .time > div { border-right: 0; border-bottom: var(--frame); }
+  .time > div:last-child { border-bottom: 0; }
+  footer nav a { min-height: 72px; font-size: 10.5px; letter-spacing: .1em; padding: 14px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <header class="bar">
+    <a class="logo" href="#top">JFK, JFK</a>
+    <div class="route" aria-hidden="true">
+      <span class="end">FLUSHING</span>
+      <span class="track"><span class="done"></span><svg class="plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+      <span class="end">JFK</span>
+    </div>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">中</button></div>
+      <a class="cta" href="#support" data-track="donate-top"><span class="en">Support</span><span class="zh">支持本片</span><span class="ar">→</span></a>
+    </div>
+  </header>
+
+  <div id="top" class="hero-title">
+    <h1><span>JFK,</span> <span>JFK</span></h1>
+  </div>
+  <div class="hero-meta">
+    <div class="zhname">肯尼迪，肯尼迪</div>
+    <div class="by"><span class="label"><span class="en">A short film by</span><span class="zh">导演</span></span><span class="v">Haolang Li <span class="zh">李浩朗</span></span></div>
+    <div class="status"><span class="dot"></span><span><span class="label"><span class="en">Now</span><span class="zh">现在</span></span><span class="v"><span class="en">Fundraising · Shooting March 2027</span><span class="zh">筹资中 · 2027 年 3 月开拍</span></span></span></div>
+  </div>
+  <figure class="hero-img" style="margin:0">
+    <img src="pitchdeck/images/cast/cover-key.jpg" alt="A father carries his son on his shoulders down a stairway in Flushing" fetchpriority="high">
+    <figcaption><span class="en">Proof of concept · Flushing, Queens</span><span class="zh">概念短片剧照 · 皇后区法拉盛</span></figcaption>
+  </figure>
+
+  <!-- 01 the film -->
+  <section id="film">
+    <div class="sec">
+      <div class="sec-head rv"><span class="num">01</span><h2><span class="en">The film</span><span class="zh">影片</span></h2></div>
+      <div class="sec-body rv">
+        <p class="lead"><span class="en">On the day he brings his son along, an unlicensed cab driver in New York takes hits from a broken heater, a difficult passenger and the TLC, while trying to stay the man his son believes he is.</span><span class="zh">纽约法拉盛的一名黑车司机带着九岁的儿子出车。暖气坏了，乘客难缠，又被 TLC 拦下。一整天里，他努力在儿子面前继续做那个“最厉害的爸爸”。</span></p>
+        <p class="body"><span class="en">Wang Qiang drives a seven-seat minivan out of Flushing, Queens. One freezing morning there’s no school, so his nine-year-old rides with him. By sunset the boy has seen everything his father hoped he wouldn’t, and hands him a pair of pilot sunglasses he bought with the gas money.</span><span class="zh">王强在皇后区法拉盛开一辆七座黑车。一个结冰的早晨，学校放假，九岁的儿子只好跟着他出车。到了日落，孩子已经看到了爸爸最不想让他看到的一切。他把用油钱买来的飞行员墨镜递给了爸爸。</span></p>
+      </div>
+    </div>
+    <div class="facts">
+      <div><span class="label"><span class="en">Format</span><span class="zh">类型</span></span><span class="v"><span class="en">Narrative short</span><span class="zh">剧情短片</span></span></div>
+      <div><span class="label"><span class="en">Runtime</span><span class="zh">片长</span></span><span class="v"><span class="en">About 15 min</span><span class="zh">约 15 分钟</span></span></div>
+      <div><span class="label"><span class="en">Language</span><span class="zh">语言</span></span><span class="v"><span class="en">Mandarin, English</span><span class="zh">普通话、英语</span></span></div>
+      <div><span class="label"><span class="en">Shoot</span><span class="zh">拍摄</span></span><span class="v"><span class="en">March 2027</span><span class="zh">2027 年 3 月</span></span></div>
+      <div><span class="label"><span class="en">Location</span><span class="zh">地点</span></span><span class="v"><span class="en">Flushing to JFK</span><span class="zh">法拉盛到 JFK</span></span></div>
+      <div><span class="label"><span class="en">Script</span><span class="zh">剧本</span></span><span class="v"><span class="en">Seventh draft</span><span class="zh">第七稿</span></span></div>
+    </div>
+    <div class="stills">
+      <figure><img src="pitchdeck/images/scout/s8.jpg" alt="A plane overhead between apartment towers" loading="lazy"></figure>
+      <figure><img src="pitchdeck/images/scout/s5.jpg" alt="A white van on a Flushing street" loading="lazy"></figure>
+      <figure><img src="pitchdeck/images/scout/s9.jpg" alt="Elevated train tracks in Queens at dusk" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 02 why -->
+  <section id="why">
+    <div class="sec">
+      <div class="sec-head rv"><span class="num">02</span><h2><span class="en">Why this film</span><span class="zh">为什么拍</span></h2></div>
+      <div class="sec-body rv">
+        <p class="lead"><span class="en">To save money, I rode these cabs. I talked with the drivers, noticed the walkie-talkies, and once the car I was in got pulled over. I want these people to be seen.</span><span class="zh">为了省钱，我常坐黑车。一路上和司机聊天，注意到车里的对讲机，也遇到过坐的车被警察拦下。我希望这群人能被看见。</span></p>
+        <p class="body"><span class="en">Everything in the film comes from people who live it. It is set in the Chinese community of Flushing and shot on its streets, with a Mandarin-speaking cast.</span><span class="zh">片里的一切都来自真实的人和事。故事发生在法拉盛的华人社区，在它的街道上实拍，演员说普通话。</span></p>
+        <div class="nums">
+          <div><b>17</b><span class="label"><span class="en">Drivers interviewed</span><span class="zh">位司机受访</span></span></div>
+          <div><b>2</b><span class="label"><span class="en">TLC officers</span><span class="zh">位 TLC 警察</span></span></div>
+          <div><b>7</b><span class="label"><span class="en">Script drafts</span><span class="zh">稿剧本</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 team -->
+  <section id="team">
+    <div class="sec">
+      <div class="sec-head rv"><span class="num">03</span><h2><span class="en">The team</span><span class="zh">主创</span></h2></div>
+      <div class="sec-body rv"><p class="lead"><span class="en">A New York crew with festival and feature experience, working with a cast from the community the film is about.</span><span class="zh">一支有电影节和长片经验的纽约团队，和来自故事所在社区的演员一起拍。</span></p></div>
+    </div>
+    <div class="team">
+      <article class="person rv">
+        <div class="ph"><img src="pitchdeck/images/cast/crew-dir.jpg" alt="Haolang Li" loading="lazy"></div>
+        <div class="txt">
+          <span class="label"><span class="en">Writer · Director</span><span class="zh">编剧 · 导演</span></span>
+          <h3>Haolang Li</h3>
+          <p><span class="en">Director and cinematographer at NYU Tisch. His documentary <i>Shame On You</i> (2024) won Best Documentary at the Brooklyn International Short Festival; <i>Food Lover</i> screened at Berlin Lift-Off.</span><span class="zh">导演、摄影，在纽约大学 Tisch 艺术学院读电影。纪录短片《SHAME ON YOU》获布鲁克林国际短片节最佳纪录片；《FOOD LOVER》入选柏林 Lift-Off 电影节。</span></p>
+          <div class="more"><a class="arrow" href="/films" data-track="director-films"><span class="en">Films ↗</span><span class="zh">作品 ↗</span></a></div>
+        </div>
+      </article>
+      <article class="person rv">
+        <div class="ph"><img src="pitchdeck/images/cast/crew-prod.jpg" alt="Yiwen Qian" loading="lazy"></div>
+        <div class="txt">
+          <span class="label"><span class="en">Producer</span><span class="zh">制片</span></span>
+          <h3>Yiwen Qian</h3>
+          <p><span class="en">New York producer who has worked on <i>The Architecture of Love</i> (Netflix Indonesia), <i>Daughter’s Daughter</i> (TIFF 2024) and <i>Dear Stranger</i> (Busan 2025). Her shorts include a Youth Jury Prize winner at Oberhausen.</span><span class="zh">常驻纽约的制片人，参与过《The Architecture of Love》（Netflix 印尼）、《女儿的女儿》（2024 多伦多）和《亲爱的陌生人》（2025 釜山）。她制片的短片曾获奥伯豪森国际短片节青年评审奖。</span></p>
+        </div>
+      </article>
+      <article class="person rv">
+        <div class="ph"><img src="pitchdeck/images/cast/crew-dp.jpg" alt="Jinjie Wang" loading="lazy"></div>
+        <div class="txt">
+          <span class="label"><span class="en">Director of photography</span><span class="zh">摄影指导</span></span>
+          <h3>Jinjie Wang</h3>
+          <p><span class="en">New York cinematographer across narrative, documentary and commercial work. Naturalistic images, careful composition, and an eye for what a person won’t say.</span><span class="zh">常驻纽约的电影摄影师，拍剧情片、纪录片和广告。偏爱自然、写实的影像和克制的构图，留意那些能透出人物心事的细节。</span></p>
+          <div class="more"><a class="arrow" href="https://dp.jinjiejackwang.com/reel" target="_blank" rel="noopener" data-track="dp-reel"><span class="en">Reel ↗</span><span class="zh">作品集 ↗</span></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 support -->
+  <section id="support">
+    <div class="sec">
+      <div class="sec-head rv"><span class="num">04</span><h2><span class="en">Support the film</span><span class="zh">支持本片</span></h2></div>
+      <div class="sec-body rv"><p class="lead"><span class="en">We are raising the money to shoot in March 2027. Every dollar goes to the production, and donations are tax-deductible through our fiscal sponsor.</span><span class="zh">我们正在为 2027 年 3 月的拍摄筹款。每一笔钱都用在制作上，并且通过财务赞助方捐款可以抵税。</span></p></div>
+    </div>
+    <div class="goal">
+      <div class="amt rv">
+        <span class="label"><span class="en">Production goal</span><span class="zh">筹资目标</span></span>
+        <b>$15,000</b>
+        <p><span class="en">Alongside Queens arts grants we have applied for, gifts from individuals close the gap.</span><span class="zh">除了已经申请的皇后区艺术基金，剩下的缺口靠个人捐款补上。</span></p>
+      </div>
+      <div class="uses">
+        <div class="rv"><i>01</i><b><span class="en">Paying our cast</span><span class="zh">演员片酬</span></b><span><span class="en">Every actor is paid for every shoot day.</span><span class="zh">每位演员每个拍摄日都有片酬。</span></span></div>
+        <div class="rv"><i>02</i><b><span class="en">The van and the gear</span><span class="zh">剧中用车和器材</span></b><span><span class="en">The seven-seat minivan at the heart of the film, a gear truck, and camera kit the school can’t lend.</span><span class="zh">片中那辆七座车、器材卡车，以及学校借不到的摄影器材。</span></span></div>
+        <div class="rv"><i>03</i><b><span class="en">Feeding cast and crew</span><span class="zh">剧组餐饮</span></b><span><span class="en">Meals for everyone on set, every day.</span><span class="zh">每天给现场所有人的餐饮。</span></span></div>
+        <div class="rv"><i>04</i><b><span class="en">Locations</span><span class="zh">场地</span></b><span><span class="en">A gas station, a law office, a car wash and more across Queens.</span><span class="zh">加油站、律所、洗车房等皇后区的拍摄场地。</span></span></div>
+      </div>
+    </div>
+    <div class="donate">
+      <div class="box">
+        <h3><span class="en">Donate</span><span class="zh">捐款</span></h3>
+        <!-- Paste the Fractured Atlas donation embed inside #donate-embed and add class="filled" to it. -->
+        <div id="donate-embed">
+          <p class="soon"><b><span class="en">Donation form coming soon</span><span class="zh">捐款入口即将开放</span></b><span class="en">Through Fractured Atlas</span><span class="zh">通过 Fractured Atlas</span></p>
+        </div>
+        <p class="fiscal"><span class="en">JFK, JFK is a fiscally sponsored project of Fractured Atlas, a non-profit arts service organization. Contributions for the charitable purposes of JFK, JFK must be made payable to Fractured Atlas only and are tax-deductible to the extent permitted by law.</span><span class="zh">《肯尼迪，肯尼迪》是非营利艺术服务机构 Fractured Atlas 的财务赞助项目。为本片公益目的所做的捐款须支付给 Fractured Atlas，并可在法律允许的范围内抵税。</span></p>
+      </div>
+      <div class="side">
+        <span class="label"><span class="en">Other ways to help</span><span class="zh">其他支持方式</span></span>
+        <ul>
+          <li><b><span class="en">Lend a location</span><span class="zh">提供场地</span></b><span><span class="en">A shop, a lot or a car wash in Flushing.</span><span class="zh">法拉盛的店面、停车场或洗车房。</span></span></li>
+          <li><b><span class="en">Feed the crew</span><span class="zh">赞助餐饮</span></b><span><span class="en">Local restaurants, credited in the film.</span><span class="zh">本地餐馆赞助，片尾鸣谢。</span></span></li>
+          <li><b><span class="en">Spread the word</span><span class="zh">帮忙转发</span></b><span><span class="en">Follow and share on Instagram.</span><span class="zh">关注并转发我们的 Instagram。</span></span></li>
+        </ul>
+        <p style="margin:18px 0 0"><a class="arrow" href="https://www.instagram.com/jfk.jfk_shortfilm2027/" target="_blank" rel="noopener" data-track="instagram">@jfk.jfk_shortfilm2027 ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 timeline -->
+  <section id="timeline">
+    <div class="sec">
+      <div class="sec-head rv"><span class="num">05</span><h2><span class="en">Flight plan</span><span class="zh">时间线</span></h2></div>
+      <div class="sec-body rv"><p class="lead"><span class="en">From now to the first screening.</span><span class="zh">从现在到首映。</span></p></div>
+    </div>
+    <div class="time">
+      <div class="now rv"><span class="label"><span class="en">Now – Feb 2027</span><span class="zh">现在至 2027.02</span></span><b><span class="en">Fundraising</span><span class="zh">筹资</span></b><p><span class="en">Grants, donations and casting.</span><span class="zh">申请基金、接受捐款、选角。</span></p></div>
+      <div class="rv"><span class="label"><span class="en">March 2027</span><span class="zh">2027.03</span></span><b><span class="en">Shoot</span><span class="zh">拍摄</span></b><p><span class="en">Four days in Flushing and around JFK, plus a B-roll day.</span><span class="zh">在法拉盛和 JFK 一带拍四天，外加一天空镜。</span></p></div>
+      <div class="rv"><span class="label"><span class="en">Spring – Summer 2027</span><span class="zh">2027 春夏</span></span><b><span class="en">Post-production</span><span class="zh">后期</span></b><p><span class="en">Edit, sound, color and subtitles.</span><span class="zh">剪辑、声音、调色和字幕。</span></p></div>
+      <div class="rv"><span class="label"><span class="en">Fall 2027 onward</span><span class="zh">2027 秋起</span></span><b><span class="en">Festivals</span><span class="zh">影展</span></b><p><span class="en">A European premiere, then a Queens premiere and a free community screening in Flushing.</span><span class="zh">欧洲首映，然后回到皇后区首映，并在法拉盛办一场免费社区放映。</span></p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="big">JFK, JFK</div>
+    <nav>
+      <a href="#support" data-track="donate-foot"><span class="en">Donate</span><span class="zh">捐款</span></a>
+      <a href="/jfk-jfk/pitchdeck/" target="_blank" rel="noopener" data-track="pitchdeck"><span class="en">Pitch deck ↗</span><span class="zh">完整提案 ↗</span></a>
+      <a href="/films" data-track="back-to-site">haolang-li.com</a>
+    </nav>
+  </footer>
+</div>
+<div class="legal"><span>© 2026 Haolang Li · JFK, JFK</span><span><span class="en">A fiscally sponsored project of Fractured Atlas</span><span class="zh">Fractured Atlas 财务赞助项目</span></span></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const track = (event, data) => { try { if (localStorage.getItem("umami.disabled")) return; window.umami && window.umami.track(event, data); } catch (e) {} };
+
+  /* language */
+  const setLang = (l, user) => {
+    root.lang = l;
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    try { localStorage.setItem("jfk-site-lang", l); } catch (e) {}
+    if (user) track("jfk-site-lang", { lang: l });
+  };
+  let saved = null;
+  try { saved = localStorage.getItem("jfk-site-lang"); } catch (e) {}
+  setLang(saved || (/^zh/i.test(navigator.language || "") ? "zh" : "en"));
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+
+  /* the route in the bar fills as you scroll: Flushing → JFK */
+  const bar = document.querySelector(".route");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    bar.style.setProperty("--p", (p * 100).toFixed(2) + "%");
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  /* reveal */
+  const els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    els.forEach(e => e.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(e => io.observe(e));
+  }
+
+  /* analytics: names only */
+  document.querySelectorAll("[data-track]").forEach(a => a.addEventListener("click", () => {
+    const k = a.dataset.track;
+    if (k.startsWith("donate")) track("jfk-site-donate", { from: k });
+    else if (k === "pitchdeck") track("jfk-site-pitchdeck");
+    else track("link-out", { to: k, from: "jfk-site" });
+  }));
+})();
+</script>
+</body>
+</html>
