@@ -1419,7 +1419,9 @@ function nodeForPath(path) {
   }
   return node;
 }
+let leavingSite = false;   // set while the browser is on its way to another page (see JFK_SITE)
 function syncUrl(push) {
+  if (leavingSite) return;   // a pushState/replaceState now would cancel that navigation
   const path = pathForNode(cwd);
   if (encodeURI(path) === location.pathname) return;
   window.history[push ? "pushState" : "replaceState"](null, "", path);
@@ -1471,7 +1473,7 @@ window.addEventListener("popstate", () => {
 const JFK_SITE = "/jfk-jfk/";
 const isJfkNode = n => Boolean(n && n.name === "JFK, JFK" && n.parent && n.parent.name === "FILMS");
 let cwd = initialNodeFromLocation();  // current folder — from the URL, when it names a section
-if (isJfkNode(cwd)) { location.replace(JFK_SITE); cwd = ROOT; }   // an old /films/jfk-jfk link
+if (isJfkNode(cwd)) { leavingSite = true; location.replace(JFK_SITE); cwd = ROOT; }   // an old /films/jfk-jfk link
 let history = [], future = [];  // navigation stacks
 let view = "icon";              // 'icon' | 'list'
 let selection = new Set();      // of nodes
@@ -1763,7 +1765,7 @@ function track(event, data) {
 /* ================= navigation ================= */
 function navigate(node, { record = true } = {}) {
   if (node === cwd) return;
-  if (isJfkNode(node)) { track("jfk-site-open"); location.assign(JFK_SITE); return; }
+  if (isJfkNode(node)) { track("jfk-site-open"); leavingSite = true; location.assign(JFK_SITE); return; }
   if (record) { history.push(cwd); future = []; }
   cwd = node;
   selection.clear(); anchorIndex = -1;

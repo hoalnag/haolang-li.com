@@ -11,8 +11,13 @@
   in assets/app.js) and lands on the right section, URL bar and all.
 -->
 <script>
-  try { sessionStorage.setItem("hl-redirect-path", location.pathname + location.search + location.hash); } catch (e) {}
-  location.replace("/");
+  /* JFK, JFK has its own site now; send old /films/jfk-jfk links straight there. */
+  if (/^\/films\/jfk-jfk\/?$/i.test(location.pathname)) {
+    location.replace("/jfk-jfk/");
+  } else {
+    try { sessionStorage.setItem("hl-redirect-path", location.pathname + location.search + location.hash); } catch (e) {}
+    location.replace("/");
+  }
 </script>
 </head>
 <body></body>
