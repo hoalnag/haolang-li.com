@@ -480,6 +480,20 @@ const GENERATIVE = {
       "poster": "assets/video/generative/banner-2.jpg"
     }
   ],
+  "projects": [
+    {
+      "title": "Untitled",
+      "meta": "AI Short Film · Animation · 5 min",
+      "logline": "In a future where poor families turn dirt into gourmet takeout for the rich, a boy chases a contaminated order across the city to stop someone from eating it — only to find it was never meant for people at all.",
+      "href": "/generative/untitled/",
+      "stills": [
+        "assets/photos/generative/untitled/village.jpg",
+        "assets/photos/generative/untitled/kid.jpg",
+        "assets/photos/generative/untitled/machine.jpg",
+        "assets/photos/generative/untitled/robot.jpg"
+      ]
+    }
+  ],
   "tests": [
     {
       "id": "1207942084",
@@ -2538,6 +2552,18 @@ function renderGenerative() {
         </div>
         <button class="gp-open">Open the film ↗</button>
       </section>` : ""}
+      ${(GENERATIVE.projects || []).map(p => `
+      <section class="gp-film gp-project">
+        <header class="gp-film-head">
+          <h2 class="gp-film-title">${p.title}</h2>
+          <div class="gp-film-meta">${p.meta}</div>
+        </header>
+        <p class="gp-film-desc">${p.logline}</p>
+        <div class="gp-stills gp-stills-4" style="--still-ar:1.7778">
+          ${p.stills.map(src => `<div class="gp-shot"><img src="${src}" alt="" loading="lazy"></div>`).join("")}
+        </div>
+        <a class="gp-open" href="${p.href}" target="_blank" rel="noopener" data-title="${p.title}">Project description ↗</a>
+      </section>`).join("")}
       <section class="gp-tests">
         <h2 class="gp-tests-head">Test footage</h2>
         ${GENERATIVE.tests.map((t, i) => `
@@ -2558,7 +2584,9 @@ function renderGenerative() {
     track("still-open", { film: "Rooted", still: +btn.dataset.i + 1, from: "generative" });
     openStillLightbox(stills, +btn.dataset.i);
   }));
-  els.generativeView.querySelector(".gp-open")?.addEventListener("click", () => {
+  els.generativeView.querySelectorAll("a.gp-open").forEach(a =>
+    a.addEventListener("click", () => track("project-doc", { project: a.dataset.title })));
+  els.generativeView.querySelector("button.gp-open")?.addEventListener("click", () => {
     const node = r && INDEX.get(r.id);
     if (node) { track("film-open", { film: r.name, from: "generative" }); navigate(node); }
   });
