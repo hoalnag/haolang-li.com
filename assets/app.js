@@ -2751,7 +2751,7 @@ function readMins(body) {
   const words = body.replace(/<[^>]+>/g, " ").replace(/[\u3400-\u9fff]/g, " ").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 230 + cjk / 450));
 }
-const essayMeta = (e, body = e.body) => [...e.tags, e.locked && !e.versions ? "Password protected" : body.trim() && `${readMins(body.split(/\n---\n/)[0])} min read`,
+const essayMeta = (e, body = e.body) => [...e.tags, e.locked && !e.unlocked ? "Password protected" : body.trim() && `${readMins(body.split(/\n---\n/)[0])} min read`,
   e.versions && Object.keys(e.versions).map(l => LANG_LABEL[l] || l).join(" / ")].filter(Boolean).join(" · ");
 // the language each bilingual piece is being read in (this visit only)
 const essayLang = new Map();
@@ -2829,9 +2829,10 @@ function renderWritings(list) {
   });
 }
 function renderEssay(node, keepPlace = false) {
-  if (node.locked && !node.versions) {
+  if (node.locked && !node.unlocked) {
     renderLockScreen(els.essayView, { title: node.name, blob: node.locked, slot: "hl-essay-" + node.id, event: "writing-unlock" },
       (data, typed) => {
+        node.unlocked = true;
         if (data.body) node.body = data.body;
         else { node.versions = data; if (!node.lang) node.lang = Object.keys(data)[0]; }
         if (typed) track("writing-unlock", { title: node.name });
