@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>照片标注 · Photo notes</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--quiet:#6b6b6b;--line:#e3e3e3;--soft:#f4f4f2;--acc:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;padding-bottom:96px}
+header{max-width:720px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px}
+header p{margin:0;color:var(--quiet)}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+h2{font-size:15px;color:var(--quiet);font-weight:600;margin:32px 0 8px}
+.card{padding:16px 0 24px;border-bottom:1px solid var(--line)}
+.card img{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.id{display:flex;justify-content:space-between;align-items:center;margin:10px 0 8px;font-weight:600}
+.id .ok{color:#1b7a3a;font-size:14px;font-weight:500}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}
+label{font-size:13px;color:var(--quiet);display:block;margin-bottom:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid #cfcfcf;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips:empty{display:none}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:38px;cursor:pointer}
+.chip:hover{border-color:#999}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+button.main{font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:12px 18px;min-height:44px;cursor:pointer}
+button.main:active{transform:scale(.98)}
+button.sec{font:inherit;background:#fff;color:var(--ink);border:1px solid #cfcfcf;border-radius:6px;padding:12px 16px;min-height:44px;cursor:pointer}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+#sheet.open{display:flex}
+#sheet .box{background:#fff;width:100%;max-width:720px;border-radius:12px 12px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;display:flex;flex-direction:column;gap:12px}
+#sheet h3{margin:0;font-size:20px}
+#sheet p{margin:0;color:var(--quiet);font-size:14px}
+textarea{width:100%;flex:1;min-height:220px;font:13px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid #cfcfcf;border-radius:6px;resize:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+#msg{color:#1b7a3a;font-size:14px;min-height:20px}
+select{appearance:none;-webkit-appearance:none;padding-right:28px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23666' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
+select:invalid,select.empty{color:#999}
+</style>
+</head>
+<body>
+<header>
+  <h1>照片标注</h1>
+  <p>每张照片填一下来自哪部作品、哪一年。填过的片名会出现在下面，点一下就能选，不用再打字。不知道的可以空着。填完点右下角「导出」。</p>
+</header>
+<main id="list"></main>
+<div class="bar"><div><span id="count"></span><button class="main" id="exp">导出 Export</button></div></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="box">
+    <h3 id="sh">导出</h3>
+    <p>点「复制」然后直接粘贴发给 Haolang；或者点「下载 .txt」。</p>
+    <textarea id="out" readonly></textarea>
+    <div id="msg" aria-live="polite"></div>
+    <div class="btns"><button class="main" id="copy">复制 Copy</button><button class="sec" id="dl">下载 .txt</button><button class="sec" id="close">关闭</button></div>
+  </div>
+</div>
+<script>
+{
+const P=[["S01", "37.PNG"], ["S02", "65c8b3f3e00a7c602bbf70f5b5f625e1.JPG"], ["S03", "IMG_3310.jpg"], ["S04", "IMG_3673.PNG"], ["S05", "IMG_5661.JPG"], ["S06", "IMG_5663.JPG"], ["S07", "IMG_5769.PNG"], ["S08", "IMG_9381.PNG"], ["S09", "IMG_9432.JPG"], ["S10", "IMG_9433.JPG"], ["S11", "WechatIMG816.jpg"], ["S12", "WechatIMG817.jpg"], ["S13", "WechatIMG818.jpg"], ["S14", "WechatIMG819.jpg"], ["S15", "WechatIMG923.jpg"], ["S16", "WechatIMG925.jpg"], ["S17", "WechatIMG926.jpg"], ["S18", "WechatIMG927.jpg"], ["S19", "WechatIMG928.jpg"], ["S20", "WechatIMG929.jpg"], ["S21", "WechatIMG930.jpg"], ["S22", "WechatIMG931.jpg"], ["S23", "WechatIMG933.jpg"], ["S24", "WechatIMG934.jpg"], ["S25", "c8e66cb3b785ff339a3876c9859bf214.JPG"], ["S26", "d5e0041da9599ea051c1599404143764.JPG"]];
+const SEC={};
+const KEY="angel-still-notes-v2";
+let D=null;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D)D={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NOW=new Date().getFullYear();
+const YEARS='<option value="">选择</option>'+Array.from({length:NOW-1999},(_,i)=>`<option>${NOW-i}</option>`).join("");
+const list=document.getElementById("list");
+list.innerHTML=P.map(([id])=>(SEC[id]?`<h2>${SEC[id]}</h2>`:"")+`
+<section class="card" data-id="${id}">
+  <img src="img/${id}.jpg" alt="照片 ${id}" loading="lazy">
+  <div class="id"><span>${id}</span><span class="ok"></span></div>
+  <div class="row">
+    <div><label for="t-${id}">作品名 Title</label><input id="t-${id}" data-f="t" autocomplete="off" placeholder="作品名"></div>
+    <div><label for="y-${id}">年份 Year</label><select id="y-${id}" data-f="y">${YEARS}</select></div>
+  </div>
+  <div class="chips"></div>
+</section>`).join("");
+// known titles -> most recent year used with them
+function titles(){const m=new Map();for(const [id] of P){const r=D[id];if(r&&r.t&&r.t.trim()){const k=r.t.trim();m.set(k,(r.y||"").trim()||m.get(k)||"")}}return m}
+function paint(){
+  const m=titles();let n=0;
+  for(const c of list.querySelectorAll(".card")){
+    const id=c.dataset.id,r=D[id]||{};const t=(r.t||"").trim();
+    if(t)n++;
+    c.querySelector(".ok").textContent=t?"✓ 已填":"";
+    c.querySelector(".chips").innerHTML=[...m].map(([k,y])=>`<button type="button" class="chip${k===t?" on":""}" data-t="${esc(k)}" data-y="${esc(y)}">${esc(k)}${y?" · "+esc(y):""}</button>`).join("");
+  }
+  for(const s of list.querySelectorAll("select"))s.classList.toggle("empty",!s.value);
+  document.getElementById("count").textContent=`已填 ${n} / ${P.length}`;
+}
+for(const c of list.querySelectorAll(".card")){const r=D[c.dataset.id]||{};c.querySelector('[data-f="t"]').value=r.t||"";c.querySelector('[data-f="y"]').value=r.y||""}
+list.addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;const id=e.target.closest(".card").dataset.id;(D[id]=D[id]||{})[f]=e.target.value;save()});
+list.addEventListener("change",paint);
+list.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.closest(".card"),id=c.dataset.id;
+  D[id]={t:b.dataset.t,y:b.dataset.y||((D[id]||{}).y||"")};save();
+  c.querySelector('[data-f="t"]').value=D[id].t;c.querySelector('[data-f="y"]').value=D[id].y;paint()});
+function text(){
+  const lines=["Angel photo notes — "+new Date().toLocaleDateString(),"ID | file in Selection folder | title | year",""];
+  for(const [id,f] of P){const r=D[id]||{};lines.push(`${id} | ${f} | ${(r.t||"").trim()||"-"} | ${(r.y||"").trim()||"-"}`)}
+  return lines.join("\n")+"\n";
+}
+const sheet=document.getElementById("sheet"),out=document.getElementById("out"),msg=document.getElementById("msg");
+document.getElementById("exp").onclick=()=>{paint();out.value=text();msg.textContent="";sheet.classList.add("open")};
+document.getElementById("close").onclick=()=>sheet.classList.remove("open");
+sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")sheet.classList.remove("open")});
+document.getElementById("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(out.value);msg.textContent="已复制，可以直接粘贴发送。"}
+  catch(e){out.focus();out.select();try{document.execCommand("copy");msg.textContent="已复制，可以直接粘贴发送。"}catch(_){msg.textContent="请长按文字全选后手动复制。"}}
+};
+document.getElementById("dl").onclick=()=>{
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out.value],{type:"text/plain;charset=utf-8"}));a.download="angel-photo-notes.txt";document.body.appendChild(a);a.click();a.remove();
+  msg.textContent="如果没有开始下载，请用「复制」。";
+};
+paint();
+}
+</script>
+</body>
+</html>
