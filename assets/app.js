@@ -473,10 +473,12 @@ const GENERATIVE = {
   "banner": [
     {
       "id": "1239669720",
+      "h": "2139435633",
       "poster": "assets/video/generative/banner-1.jpg"
     },
     {
       "id": "1239669721",
+      "h": "d473835a10",
       "poster": "assets/video/generative/banner-2.jpg"
     }
   ],
@@ -2543,7 +2545,7 @@ function renderGenerative() {
   const r = ROOTED();
   const frame = (v, cls, extra) => `
     <div class="${cls}" style="background-image:url('${v.poster}')">
-      <iframe src="https://player.vimeo.com/video/${v.id}?${extra}dnt=1" title="${v.title || "Generative clip"}"
+      <iframe src="https://player.vimeo.com/video/${v.id}?${v.h ? "h=" + v.h + "&" : ""}${extra}dnt=1" title="${v.title || "Generative clip"}"
         allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
     </div>`;
   const tag = t => `<span class="gp-tag">${t}</span>`;
