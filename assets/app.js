@@ -1462,7 +1462,9 @@ function initialNodeFromLocation() {
       window.history.replaceState(null, "", path || "/");
     }
   } catch {}
-  return nodeForPath(path);
+  // a shared link often arrives with a query bolted on (?fbclid= from
+  // Instagram, ?notrack of our own) — route on the path alone
+  return nodeForPath(path.replace(/[?#].*$/, ""));
 }
 const currentSlug = () => location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
 
