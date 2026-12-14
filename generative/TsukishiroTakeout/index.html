@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsukishiro Takeout — Haolang Li</title>
+<meta name="description" content="A generative short film by Haolang Li. Twelve scenes painted in gouache, written, directed and edited at NYU Tisch — with the frame sheets, the workflow and every prompt behind them.">
+<link rel="canonical" href="https://haolang-li.com/generative/TsukishiroTakeout/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Haolang Li">
+<meta property="og:title" content="Tsukishiro Takeout">
+<meta property="og:description" content="In a future where the poor no longer grow food, a boy chases a delivery robot into a rich villa and finds out where the food really goes.">
+<meta property="og:url" content="https://haolang-li.com/generative/TsukishiroTakeout/">
+<meta property="og:image" content="https://haolang-li.com/generative/TsukishiroTakeout/media/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tsukishiro Takeout">
+<meta name="twitter:description" content="A generative short film by Haolang Li — the full project breakdown.">
+<meta name="twitter:image" content="https://haolang-li.com/generative/TsukishiroTakeout/media/hero.jpg">
+<meta name="theme-color" content="#08090a">
+<script>
+  /* Same analytics rule as the rest of the site: the owner's own visits and
+     any preview that is not the live domain never count. */
+  (function () {
+    try {
+      if (/[?&]notrack\b/.test(location.search)) localStorage.setItem("umami.disabled", "1");
+      else if (/[?&]track\b/.test(location.search)) localStorage.removeItem("umami.disabled");
+      if (!/(^|\.)haolang-li\.com$/.test(location.hostname)) localStorage.setItem("umami.disabled", "1");
+    } catch (e) {}
+  })();
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a2350b53-7bd0-4faa-8008-d19a5c22c1fc"></script>
+<style>
+:root{
+  --bg:#08090a; --panel:#0d0e11; --raise:#131519;
+  --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.14);
+  --fg:#ededef; --dim:#8b8d93; --faint:#5c5e65;
+  --coral:#e0785f; --teal:#5fa6a1; --ochre:#d9b36a; --mint:#9bc4a8; --indigo:#7c86c6;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --pad:clamp(20px,5vw,64px);
+  --col:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"ss01","cv11";
+}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--col);margin:0 auto;padding-inline:var(--pad)}
+
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:30;backdrop-filter:saturate(160%) blur(18px);
+  -webkit-backdrop-filter:saturate(160%) blur(18px);
+  background:rgba(8,9,10,.72);border-bottom:1px solid var(--line);
+}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:52px}
+.home{
+  font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--dim);
+  text-decoration:none;white-space:nowrap;transition:color .18s;
+}
+.home:hover{color:var(--fg)}
+.dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:1px}
+.bar nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{
+  font:500 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--faint);text-decoration:none;padding:7px 9px;border-radius:7px;white-space:nowrap;transition:.18s;
+}
+.bar nav a:hover{color:var(--fg);background:rgba(255,255,255,.055)}
+@media(max-width:720px){
+  html{scroll-padding-top:90px}
+  .bar .wrap{flex-wrap:wrap;height:auto;padding-block:9px;gap:6px}
+  .bar nav{margin-left:0;width:100%;order:2;margin-inline:-4px;padding-bottom:1px}
+  .bar nav a{padding:6px 8px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;opacity:.62;filter:saturate(.9) contrast(1.02)}
+.hero-img::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 78% 12%,rgba(8,9,10,0) 0%,rgba(8,9,10,.6) 60%,rgba(8,9,10,.94) 100%),
+    linear-gradient(to bottom,rgba(8,9,10,.55) 0%,rgba(8,9,10,.2) 38%,rgba(8,9,10,.96) 100%);
+}
+.hero .wrap{position:relative;padding-top:clamp(84px,16vw,170px);padding-bottom:clamp(40px,7vw,72px)}
+.eyebrow{
+  font:500 11.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--coral);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.eyebrow span{color:var(--faint)}
+h1{
+  font-size:clamp(42px,9.2vw,104px);line-height:.95;letter-spacing:-.035em;font-weight:600;
+  margin:22px 0 0;max-width:13ch;
+}
+.logline{
+  margin-top:26px;max-width:46ch;font-size:clamp(17px,2.1vw,22px);line-height:1.5;
+  color:#d6d7da;letter-spacing:-.011em;
+}
+.facts{
+  margin-top:34px;display:flex;flex-wrap:wrap;gap:0;
+  border-top:1px solid var(--line);
+}
+.fact{
+  padding:14px 26px 14px 0;margin-right:26px;border-right:1px solid var(--line);
+}
+.fact:last-child{border-right:0;margin-right:0;padding-right:0}
+.fact b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.fact span{font-size:14px;color:#cfd0d4}
+
+/* ---------- section scaffolding ---------- */
+section{border-bottom:1px solid var(--line)}
+section>.wrap{padding-block:clamp(52px,8vw,104px)}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(28px,4vw,46px)}
+.head i{
+  font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--coral);font-style:normal;
+  padding-top:6px;
+}
+.head h2{font-size:clamp(23px,3.4vw,34px);letter-spacing:-.025em;font-weight:600;line-height:1.1}
+.head p{margin-left:auto;max-width:34ch;font-size:13.5px;color:var(--dim);line-height:1.6;text-align:right}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+@media(max-width:760px){.head{flex-wrap:wrap}.head p{margin-left:0;text-align:left;max-width:none}}
+.prose p{max-width:66ch;font-size:16.5px;color:#c9cad0;line-height:1.72}
+.prose p+p{margin-top:1.1em}
+.prose em{color:var(--fg);font-style:normal;box-shadow:inset 0 -1px 0 rgba(224,120,95,.45)}
+
+/* ---------- rule cards ---------- */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;margin-top:44px;background:var(--line);border:1px solid var(--line)}
+.rule{background:var(--panel);padding:22px 20px 24px}
+.rule b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--teal);margin-bottom:11px}
+.rule span{font-size:14.5px;line-height:1.55;color:#c9cad0}
+
+/* ---------- scenes ---------- */
+.scene{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 28px;padding-block:clamp(32px,4.5vw,52px);border-top:1px solid var(--line)}
+.scene:first-of-type{border-top:0;padding-top:0}
+.sid{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--coral);padding-top:7px}
+.sid u{display:block;text-decoration:none;color:var(--faint);margin-top:8px;font-size:11px}
+.scene h3{font-size:clamp(19px,2.4vw,24px);letter-spacing:-.02em;font-weight:600;line-height:1.25}
+.scene p{margin-top:12px;max-width:62ch;font-size:15.5px;color:#babbc1;line-height:1.7}
+.sheet{
+  margin-top:22px;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#000;
+  cursor:zoom-in;transition:border-color .22s,transform .22s;
+}
+.sheet:hover{border-color:rgba(224,120,95,.45)}
+.sheet img{width:100%;height:auto}
+.sheet figcaption{
+  font:500 10.5px/1 var(--mono);letter-spacing:.11em;color:var(--faint);
+  padding:9px 12px;border-top:1px solid var(--line);background:var(--panel);
+  display:flex;gap:14px;flex-wrap:wrap;
+}
+.sheet figcaption b{color:var(--dim);font-weight:500}
+@media(max-width:700px){.scene{grid-template-columns:1fr;gap:0}.sid{display:flex;gap:12px;padding:0 0 10px}.sid u{margin:0}}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:46px}
+.step{background:var(--panel);padding:26px 24px 28px}
+.step b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--ochre);margin-bottom:13px}
+.step p{font-size:14.5px;line-height:1.65;color:#bfc0c6}
+.step p+p{margin-top:.9em}
+.schema{
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden;margin-bottom:46px;
+}
+.schema header{
+  display:flex;align-items:center;gap:9px;padding:11px 15px;border-bottom:1px solid var(--line);
+  font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--dim);background:var(--raise);
+}
+.schema header i{width:7px;height:7px;border-radius:50%;background:#2e3035;font-style:normal}
+.schema header i:nth-child(2){background:#34363c}
+.schema header i:nth-child(3){background:#3a3c42}
+.schema pre{
+  font:13px/1.85 var(--mono);padding:20px 18px;overflow-x:auto;color:#a9abb2;
+  white-space:pre;
+}
+.schema pre b{color:var(--coral);font-weight:500}
+.schema pre u{color:var(--teal);text-decoration:none}
+.schema pre em{color:var(--faint);font-style:normal}
+.lessons{list-style:none;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.lessons li{background:var(--panel);padding:18px 20px;font-size:14.5px;line-height:1.65;color:#bfc0c6;display:grid;grid-template-columns:30px 1fr;gap:14px}
+.lessons li::before{content:"→";color:var(--coral);font-family:var(--mono);font-size:13px;line-height:1.75}
+.lessons li b{color:var(--fg);font-weight:600}
+figure.wide{margin-top:46px;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#000;cursor:zoom-in;transition:border-color .22s}
+figure.wide:hover{border-color:rgba(224,120,95,.45)}
+figure.wide figcaption{font:500 10.5px/1.6 var(--mono);letter-spacing:.09em;color:var(--faint);padding:11px 13px;border-top:1px solid var(--line);background:var(--panel)}
+
+/* ---------- design grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel);cursor:zoom-in;transition:border-color .22s,background .22s}
+.card:hover{border-color:rgba(224,120,95,.45);background:var(--raise)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0a0b0c}
+.card figcaption{font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:11px 12px;border-top:1px solid var(--line)}
+.grid.loc{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.sub{font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:40px 0 16px}
+.sub:first-child{margin-top:0}
+
+/* ---------- prompt archive cta ---------- */
+.cta{
+  display:block;text-decoration:none;border:1px solid var(--line);border-radius:7px;background:var(--panel);
+  padding:clamp(26px,4vw,42px);transition:border-color .22s,background .22s;position:relative;overflow:hidden;
+}
+.cta:hover{border-color:rgba(224,120,95,.5);background:var(--raise)}
+.cta b{display:block;font-size:clamp(21px,3vw,27px);letter-spacing:-.02em;font-weight:600;margin-bottom:12px}
+.cta p{max-width:58ch;font-size:15px;color:#b4b5bb;line-height:1.65}
+.cta span{display:inline-block;margin-top:22px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;color:var(--coral)}
+.cta:hover span{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- video ---------- */
+.film{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.film iframe,.film video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{font:500 10.5px/1.6 var(--mono);letter-spacing:.09em;color:var(--faint);margin-top:12px}
+
+/* ---------- credits ---------- */
+.keyed{filter:url(#greenkey)}
+.plate{
+  border:1px solid var(--line);border-radius:6px;background:#0a0b0c;overflow:hidden;
+  margin-bottom:clamp(26px,4vw,44px);
+}
+.plate img{width:100%;display:block}
+.plate .keyed{height:clamp(140px,24vw,250px);object-fit:contain;padding:clamp(16px,3vw,28px) 16px}
+.plate figcaption{font:500 10.5px/1.6 var(--mono);letter-spacing:.09em;color:var(--faint);padding:11px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.credits{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.credits{grid-template-columns:1fr}}
+.crtext{font:13.5px/1.95 var(--mono);color:#a7a9b0}
+.crtext h4{font:500 10.5px/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--coral);margin:28px 0 10px}
+.crtext h4:first-child{margin-top:0}
+.crtext p{margin-bottom:2px}
+.crtext .nm{color:var(--fg)}
+.crtext small{display:block;color:var(--faint);font-size:12.5px;margin-top:4px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.cards img{width:100%;border:1px solid var(--line);border-radius:4px;background:#0a0b0c;cursor:zoom-in}
+
+/* ---------- footer ---------- */
+footer .wrap{padding-block:clamp(40px,6vw,70px);display:flex;flex-wrap:wrap;gap:26px 50px;align-items:flex-start}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tool{font:500 11px/1 var(--mono);letter-spacing:.07em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:8px 13px}
+.fnote{font:500 11.5px/1.9 var(--mono);letter-spacing:.05em;color:var(--faint);margin-left:auto;text-align:right}
+@media(max-width:760px){.fnote{margin-left:0;text-align:left}}
+.fnote a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}
+.fnote a:hover{color:var(--coral)}
+
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(5,6,7,.955);display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+#lb button{position:fixed;top:14px;right:16px;border:1px solid var(--line-2);background:rgba(20,21,24,.9);color:var(--fg);font:500 11px/1 var(--mono);letter-spacing:.1em;padding:11px 14px;border-radius:7px;cursor:pointer}
+#lb button:hover{border-color:var(--coral);color:var(--coral)}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="home" href="/films/generative-projects"><span class="dot"></span>HAOLANG LI / GENERATIVE</a>
+  <nav>
+    <a href="#world">World</a>
+    <a href="#scenes">Scenes</a>
+    <a href="#process">Process</a>
+    <a href="#design">Design</a>
+    <a href="#prompts">Prompts</a>
+    <a href="#credits">Credits</a>
+  </nav>
+</div></div>
+
+<header class="hero">
+  <div class="hero-img"><img src="media/hero.jpg" alt="" fetchpriority="high"></div>
+  <div class="wrap">
+    <p class="eyebrow">Generative short film <span>/</span> NYU Tisch <span>/</span> Fall 2026</p>
+    <h1>Tsukishiro Takeout</h1>
+    <p class="logline">In a future where the poor no longer grow food, a small boy discovers that his family’s fancy takeout business turns dirt into dinner for the rich.</p>
+    <div class="facts">
+      <div class="fact"><b>Written, directed, edited</b><span>Haolang Li</span></div>
+      <div class="fact"><b>Form</b><span>Animated short · gouache</span></div>
+      <div class="fact"><b>Course</b><span>Generative Filmmaking in the Age of Hypercinema</span></div>
+      <div class="fact"><b>Instructors</b><span>Anatola Araba · Harry Winer</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="world"><div class="wrap">
+  <div class="head">
+    <i>01</i><h2>The world</h2>
+    <p>Nobody farms anymore. Soil comes in sacks, and a machine turns it into dinner.</p>
+  </div>
+  <div class="prose">
+    <p>Nobody in the urban village farms anymore. Families line up at a Food Distribution Center for sacks of nutrient soil and turn the soil into ordinary-looking meals at home with small food-converter machines.</p>
+    <p>The Tsukishiro family runs a takeout shop from their backyard shed: a bigger bucket-elevator machine that scoops soil from a mound — and, once, the dog’s poop — and turns out elegant Japanese dishes, packed in lacquered gift boxes for customers in the rich district.</p>
+    <p>A boy chases one of those boxes across the city to see who eats it. <em>Nobody does.</em></p>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>RULE 01</b><span>Adults never show their faces or heads. They are framed at the chest or below, seen from behind, or hidden by objects.</span></div>
+    <div class="rule"><b>RULE 02</b><span>Nobody speaks. Not one line of dialogue in twelve scenes.</span></div>
+    <div class="rule"><b>RULE 03</b><span>No score until the rich dogs make their entrance — the film’s first music arrives for them.</span></div>
+    <div class="rule"><b>RULE 04</b><span>Diegetic sound only. Everything you hear is in the room.</span></div>
+  </div>
+</div></section>
+
+<section id="scenes"><div class="wrap">
+  <div class="head">
+    <i>02</i><h2>Scene by scene</h2>
+    <p>Each scene was generated as one 25–30 second sequence with timecoded shots. The sheets below are review frames from a late take.</p>
+  </div>
+
+  <article class="scene"><div class="sid">S01<u>v8</u></div><div>
+    <h3>Opening</h3>
+    <p>A still view over the crowded urban village; a pigeon flies through; the camera descends to the Food Distribution Center hatch where the middle-aged brother loads soil sacks onto a handcart. In one long sideways take we follow him past neighbours’ windows — bread and rice coming out of home converters — to the Tsukishiro house, where the kid watches TV in profile.</p>
+    <figure class="sheet"><img src="media/scenes/scene01.jpg" alt="Review frames from scene 1" loading="lazy"><figcaption><b>scene01 · v8</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S02<u>v14</u></div><div>
+    <h3>The machine</h3>
+    <p>The brother comes home and carries the sacks through the living room to the backyard. The kid follows the dog outside, where the backyard machine works; the dog poops on the soil mound and the conveyor scoops it into the machine.</p>
+    <figure class="sheet"><img src="media/scenes/scene02.jpg" alt="Review frames from scene 2" loading="lazy"><figcaption><b>scene02 · v14</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S03<u>v6</u></div><div>
+    <h3>The order</h3>
+    <p>A “NEW TAKEOUT ORDER” lights up on the shed screen. Fast cuts: the machine strains, the kid creeps closer, and a steaming unagi-don comes out. The brother packs it into a gift box and goes inside; the kid and the guilty-looking dog exchange a look.</p>
+    <figure class="sheet"><img src="media/scenes/scene03.jpg" alt="Review frames from scene 3" loading="lazy"><figcaption><b>scene03 · v6</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S04<u>v7</u></div><div>
+    <h3>The handoff</h3>
+    <p>Seen through the window glass, the brother hands the takeout to a one-wheeled delivery robot and pats the kid’s head while hiding a laugh. Outside, the robot rolls off, the dog chases it, and the kid, after a glance back at the house, runs after them.</p>
+    <figure class="sheet"><img src="media/scenes/scene04.jpg" alt="Review frames from scene 4" loading="lazy"><figcaption><b>scene04 · v7</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S05<u>v3</u></div><div>
+    <h3>The chase</h3>
+    <p>A fast, cinematic one-minute chase through alleys, markets and crowds, with slow-motion leaps and a rusty sweeper-robot gag, climbing uphill and up a giant staircase as the city grows richer and emptier.</p>
+    <figure class="sheet"><img src="media/scenes/scene05.jpg" alt="Review frames from scene 5" loading="lazy"><figcaption><b>scene05B · v3</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S06<u>v2</u></div><div>
+    <h3>The villa</h3>
+    <p>In the rich district, a butler collects the takeout at a mansion gate. The kid and dog press against the closed bars; through the glass the butler pinches the unagi-don box out of its gift box.</p>
+    <figure class="sheet"><img src="media/scenes/scene06.jpg" alt="Review frames from scene 6" loading="lazy"><figcaption><b>scene06 · v2</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S07<u>v2</u></div><div>
+    <h3>Sneaking in</h3>
+    <p>The kid spots a bent bar in the fence; they squeeze through, cross the front yard, knock, and peer into an empty living room.</p>
+    <figure class="sheet"><img src="media/scenes/scene07.jpg" alt="Review frames from scene 7" loading="lazy"><figcaption><b>scene07 · v2</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S08<u>v4</u></div><div>
+    <h3>The dogs’ dinner</h3>
+    <p>Through a huge glass wall they watch the butler spoon the unagi-don into three gilded bowls. With the film’s first music, three aristocratic dogs make a grand entrance and dive in. The kid’s own dog drools; the kid realizes his family’s food is dog food here.</p>
+    <figure class="sheet"><img src="media/scenes/scene08.jpg" alt="Review frames from scene 8" loading="lazy"><figcaption><b>scene08 · v4</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S09<u>v4</u></div><div>
+    <h3>The feast</h3>
+    <p>The owners come home; upstairs they dine at a lavish table while the butler chops fresh green vegetables. The kid is stunned that real greens still exist, then notices his dog is gone and hears it bark.</p>
+    <figure class="sheet"><img src="media/scenes/scene09.jpg" alt="Review frames from scene 9" loading="lazy"><figcaption><b>scene09 · v4</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S10<u>v2</u></div><div>
+    <h3>The garden</h3>
+    <p>The dog is loose in the villa’s vegetable garden, happily eating. An apple drops on the kid’s head. “Hey!” from an upstairs window; the kid says a flat, quiet “Oh no.” and they run.</p>
+    <figure class="sheet"><img src="media/scenes/scene10.jpg" alt="Review frames from scene 10" loading="lazy"><figcaption><b>scene10 · v2</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S11<u>v3</u></div><div>
+    <h3>Caught</h3>
+    <p>They crawl out through the fence hole straight into the butler’s polished shoes. The kid’s frozen fake smile. A police officer and the butler bring them home; the brother takes them in, and the kid and dog look at each other in the doorway.</p>
+    <figure class="sheet"><img src="media/scenes/scene11.jpg" alt="Review frames from scene 11" loading="lazy"><figcaption><b>scene11 · v3</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+
+  <article class="scene"><div class="sid">S12<u>v1</u></div><div>
+    <h3>The carrot</h3>
+    <p>At blue hour the kid digs a small hole in the backyard soil mound, pulls a stolen carrot from his waistband and plants it. He and the dog climb the mound and sit on top, looking out over the village lights.</p>
+    <figure class="sheet"><img src="media/scenes/scene12.jpg" alt="Review frames from scene 12" loading="lazy"><figcaption><b>scene12 · final shot · v1</b> review frame sheet <b>↗ click to enlarge</b></figcaption></figure>
+  </div></article>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="head">
+    <i>03</i><h2>Process</h2>
+    <p>Design the assets, write one prompt per scene, read every frame back, revise, repeat.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>Look</b>
+      <p>Painted as a storybook animation in opaque gouache: large flat colour shapes, crisp hard-edged shadows, dry-brush paper texture, no outlines, in dusty coral, faded teal, sandy ochre, mint and indigo.</p>
+      <p>An early watercolour direction was rejected for being too transparent. Every later prompt carries the same style block.</p>
+    </div>
+    <div class="step"><b>Assets first</b>
+      <p>Before each scene was animated, its locations, characters and props were designed in Midjourney — with earlier concept art from Nano Banana Pro — using the approved gouache paintings as style references.</p>
+      <p>One image was picked out of each four-image grid, sometimes after several rounds of edits. Those picks became the reference images for video.</p>
+    </div>
+    <div class="step"><b>Video</b>
+      <p>Each scene was generated with Seedance 2.5 inside a single Runway workflow canvas. Rather than one clip per shot, most prompts describe a whole 25 to 30 second sequence with timecoded shots and hard cuts, so pacing and continuity come from one generation.</p>
+    </div>
+    <div class="step"><b>Edit &amp; sound</b>
+      <p>The takes were cut together with archival farming footage from the Prelinger Archives and the Internet Archive, Pexels footage, Artlist music, and ambience generated with Seedance.</p>
+      <p>The end credits are hand-lettered in Haolang’s own bubble font and animated with a two-frame “boil”.</p>
+    </div>
+  </div>
+
+  <div class="schema">
+    <header><i></i><i></i><i></i>prompt structure — every scene, same seven blocks</header>
+<pre><b>[FORMAT]</b>        <em>one clip, N shots, hard cuts only, 16:9, 24 fps, strict timecodes</em>
+<b>[STYLE]</b>         <em>the gouache block — identical in every prompt</em>
+<b>[REFERENCE ROLES]</b> <em>what each reference image is for, and which are identity-only</em>
+<b>[SCENE CONTEXT]</b>  <em>where we are, who is here, what just happened</em>
+<b>[SHOT 1..N]</b>     <u>0:00–0:09</u>  <em>action, camera, framing, held beats</em>
+<b>[SOUND]</b>         <em>diegetic only — and, first line of every prompt, NO MUSIC</em>
+<b>[AVOID]</b>         <em>faces, dialogue, text, transitions, extra cuts</em></pre>
+  </div>
+
+  <h3 class="sub">What the model kept getting wrong</h3>
+  <ul class="lessons">
+    <li><span><b>Reference images are copied literally.</b> A character sheet with a face makes the model draw that face; a wide reference pulls the camera wide; a room reference pulls the shot indoors. The fix was cropping references — the brother’s sheet cropped at the chest — or dropping them.</span></li>
+    <li><span><b>“Never show heads” was misread as headless people.</b> So adults were designed with normal heads and kept out of frame with camera height and composition instead.</span></li>
+    <li><span><b>Seedance adds music even when told not to.</b> The no-music rule became the first rule of every prompt.</span></li>
+    <li><span><b>Runway’s prompt box caps at about fifteen thousand characters.</b> Long prompts were trimmed of repetition without losing rules.</span></li>
+    <li><span><b>Short inserts beat regeneration.</b> The butler’s fingertip pinch, a chewing whip-pan, the closed gate — single moments fixed without regenerating whole scenes.</span></li>
+    <li><span><b>Read the whole prompt back after every take.</b> Frame sheets were reviewed, the prompt revised, then re-read end to end so earlier fixes were never lost.</span></li>
+  </ul>
+
+  <figure class="wide"><img src="media/workflow.jpg" alt="The Runway workflow canvas" loading="lazy"><figcaption>One Runway canvas holds every scene’s references, prompts and video nodes in labelled bands.</figcaption></figure>
+</div></section>
+
+<section id="design"><div class="wrap">
+  <div class="head">
+    <i>04</i><h2>Design</h2>
+    <p>Characters, props and locations were painted before a single frame moved.</p>
+  </div>
+
+  <h3 class="sub">Characters</h3>
+  <div class="grid">
+    <figure class="card"><img src="media/design/kid.jpg" alt="The kid" loading="lazy"><figcaption>The kid</figcaption></figure>
+    <figure class="card"><img src="media/design/dog.jpg" alt="The kid's dog" loading="lazy"><figcaption>The kid’s dog</figcaption></figure>
+    <figure class="card"><img src="media/design/brother.jpg" alt="The brother" loading="lazy"><figcaption>The brother</figcaption></figure>
+    <figure class="card"><img src="media/design/father.jpg" alt="The father" loading="lazy"><figcaption>The father</figcaption></figure>
+    <figure class="card"><img src="media/design/mother.jpg" alt="The mother" loading="lazy"><figcaption>The mother</figcaption></figure>
+    <figure class="card"><img src="media/design/butler.jpg" alt="The butler" loading="lazy"><figcaption>The butler</figcaption></figure>
+    <figure class="card"><img src="media/design/rich-woman.jpg" alt="The rich woman" loading="lazy"><figcaption>The rich woman</figcaption></figure>
+    <figure class="card"><img src="media/design/suit.jpg" alt="Man in a black suit" loading="lazy"><figcaption>Man in a black suit</figcaption></figure>
+    <figure class="card"><img src="media/design/borzoi.jpg" alt="Borzoi" loading="lazy"><figcaption>Villa dog · borzoi</figcaption></figure>
+    <figure class="card"><img src="media/design/afghan.jpg" alt="Afghan hound" loading="lazy"><figcaption>Villa dog · afghan hound</figcaption></figure>
+    <figure class="card"><img src="media/design/poodle.jpg" alt="Poodle" loading="lazy"><figcaption>Villa dog · poodle</figcaption></figure>
+    <figure class="card"><img src="media/design/robot.jpg" alt="The delivery robot" loading="lazy"><figcaption>Delivery robot</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Props &amp; locations</h3>
+  <div class="grid loc">
+    <figure class="card"><img src="media/design/machine.jpg" alt="The soil-to-food machine" loading="lazy"><figcaption>Soil-to-food machine</figcaption></figure>
+    <figure class="card"><img src="media/design/village.jpg" alt="The urban village" loading="lazy"><figcaption>The urban village</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="prompts"><div class="wrap">
+  <div class="head">
+    <i>05</i><h2>Every prompt</h2>
+    <p>The whole writing process, open for reading.</p>
+  </div>
+  <a class="cta" href="prompts/" data-umami-event="prompt-archive">
+    <b>Open the prompt archive →</b>
+    <p>Every prompt written for the film, grouped by scene and version: the Seedance video prompts, the Midjourney image prompts and the Nano Banana concepts. Search the full text, filter by scene or tool, open any prompt to read and copy it, and see the frames or the four-image grid it returned.</p>
+    <span>/generative/TsukishiroTakeout/prompts/</span>
+  </a>
+</div></section>
+
+<section id="archival"><div class="wrap">
+  <div class="head">
+    <i>06</i><h2>Archival material</h2>
+    <p>Public-domain farming footage cut against the generated world.</p>
+  </div>
+  <div class="film">
+    <iframe src="https://player.vimeo.com/video/1253440148?h=83e4e551c3&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
+      title="Archival material" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <p class="cap">Courtesy of the Prelinger Archives and the Internet Archive.</p>
+</div></section>
+
+<section id="credits"><div class="wrap">
+  <div class="head">
+    <i>07</i><h2>Credits</h2>
+    <p>Hand-lettered in the director’s own bubble font, animated with a two-frame boil.</p>
+  </div>
+  <figure class="plate">
+    <img class="keyed" src="media/credits/01_title.png" alt="Hand-lettered title card: Tsukishiro Takeout" loading="lazy">
+    <figcaption>Title card, drawn by hand in the director’s own bubble font — green-screen plate, keyed here as it is in the film.</figcaption>
+  </figure>
+  <div class="credits">
+    <div>
+      <div class="film"><video class="keyed" src="media/credits/end-credits.mp4" controls playsinline preload="metadata" poster="media/credits/01_title.png" data-umami-event="end-credits"></video></div>
+      <p class="cap">End credits, animated with a two-frame boil.</p>
+    </div>
+    <div class="crtext">
+      <h4>Written, directed &amp; edited by</h4>
+      <p class="nm">Haolang Li</p>
+
+      <h4>Generative tools</h4>
+      <p>Image &amp; character design — Midjourney</p>
+      <p>Early concept art — Nano Banana Pro</p>
+      <p>Video generation — Seedance 2.5 via Runway</p>
+      <p>Workflows &amp; canvas — Runway</p>
+      <p>Prompt refinement &amp; production assistant — Claude</p>
+
+      <h4>Archival footage</h4>
+      <p>Courtesy of the Prelinger Archives and the Internet Archive</p>
+      <small>The Plow That Broke the Plains (1936) · American Harvest (1955) · The Wheat Farmer (1938) · Victory Gardens · The Gardens of Victory (1943) · The Growth of Plants · Plants Make Food (1955) · Gift of Green (1946) · 20 Years on a Wheat Farm · Home Movie (1941)</small>
+      <small>Additional footage — Pexels</small>
+
+      <h4>Music</h4>
+      <p>“Fantasy Intro” — Artlist Musical Logos</p>
+      <p>“I Have a Plan” — Borrtex</p>
+      <p>“True Detectives (Woodwinds &amp; Bass Version)” — Ian Post</p>
+      <p>“Butterflies” — Roie Shpigler</p>
+      <p>“The Mad Scientist” — Roman Soto</p>
+      <p>“Floop and Flap (Creative Cut – Retro)” — Timothy Shortell</p>
+      <small>Licensed via Artlist</small>
+
+      <h4>Sound</h4>
+      <p>Ambience generated with Seedance 2.5</p>
+
+      <h4>Made for</h4>
+      <p>Generative Filmmaking in the Age of Hypercinema</p>
+      <p>NYU Tisch · Fall 2026</p>
+      <small>Instructors — Anatola Araba · Harry Winer</small>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="tools">
+    <span class="tool">Midjourney</span>
+    <span class="tool">Nano Banana Pro</span>
+    <span class="tool">Seedance 2.5</span>
+    <span class="tool">Runway</span>
+    <span class="tool">Claude</span>
+  </div>
+  <div class="fnote">
+    All images and animation were generated with AI tools.<br>
+    Tsukishiro is a fictional restaurant.<br>
+    © 2026 Haolang Li — <a href="/films/generative-projects">haolang-li.com</a>
+  </div>
+</div></footer>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="greenkey" color-interpolation-filters="sRGB">
+    <!-- the lettering is pure white on a pure green plate: force RGB to white and
+         take alpha from (R - G + B), which is 1 on the letters and 0 on the green -->
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 -1 1 0 0"/>
+    <feComponentTransfer><feFuncA type="linear" slope="1.45" intercept="-0.16"/></feComponentTransfer>
+  </filter>
+</svg>
+
+<div id="lb" role="dialog" aria-label="Image viewer" aria-modal="true"><button type="button" id="lbx">CLOSE ✕</button><img alt="" id="lbi"></div>
+
+<script>
+(function () {
+  var lb = document.getElementById("lb"), lbi = document.getElementById("lbi");
+  function open(src, alt) { lbi.src = src; lbi.alt = alt || ""; lb.classList.add("on"); document.body.style.overflow = "hidden"; }
+  function close() { lb.classList.remove("on"); lbi.src = ""; document.body.style.overflow = ""; }
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest(".sheet img, figure.wide img, .card img");
+    if (img) { open(img.currentSrc || img.src, img.alt); return; }
+    if (e.target.closest("#lb")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("on")) close(); });
+})();
+</script>
+</body>
+</html>

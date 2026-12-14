@@ -482,15 +482,19 @@ const GENERATIVE = {
   ],
   "projects": [
     {
-      "title": "Untitled",
-      "meta": "AI Short Film · Animation · 5 min",
-      "logline": "In a future where poor families turn dirt into gourmet takeout for the rich, a boy chases a contaminated order across the city to stop someone from eating it — only to find it was never meant for people at all.",
-      "href": "/generative/untitled/",
+      "title": "Tsukishiro Takeout",
+      "year": "2026",
+      "meta": ["Generative short film", "Animation", "NYU Tisch"],
+      "logline": "In a future where the poor no longer grow food, a small boy discovers that his family\u2019s fancy takeout business turns dirt into dinner for the rich. He chases the delivery robot into a wealthy villa and finds out where the food really goes, and what real vegetables still look like.",
+      "note": "Twelve scenes painted in opaque gouache, generated scene by scene. The breakdown carries the frame sheets, the Runway workflow and every prompt behind them.",
+      "href": "/generative/TsukishiroTakeout/",
+      "cta": "Open the project breakdown",
+      "stillsLabel": "Character and prop design",
+      "hero": "assets/photos/generative/tsukishiro/hero.jpg",
       "stills": [
-        "assets/photos/generative/untitled/village.jpg",
-        "assets/photos/generative/untitled/kid.jpg",
-        "assets/photos/generative/untitled/machine.jpg",
-        "assets/photos/generative/untitled/robot.jpg"
+        "assets/photos/generative/tsukishiro/machine.jpg",
+        "assets/photos/generative/tsukishiro/robot.jpg",
+        "assets/photos/generative/tsukishiro/kid.jpg"
       ]
     }
   ],
@@ -2540,50 +2544,76 @@ function renderGenerative() {
       <iframe src="https://player.vimeo.com/video/${v.id}?${extra}dnt=1" title="${v.title || "Generative clip"}"
         allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
     </div>`;
+  const tag = t => `<span class="gp-tag">${t}</span>`;
+  let n = 0;
+  const idx = () => String(++n).padStart(2, "0");
+
+  const projects = (GENERATIVE.projects || []).map(p => `
+    <section class="gp-film gp-project">
+      <header class="gp-head">
+        <span class="gp-idx">${idx()}</span>
+        <h2 class="gp-title">${p.title}</h2>
+        <div class="gp-tags">${[p.year].concat(p.meta || []).filter(Boolean).map(tag).join("")}</div>
+      </header>
+      ${p.hero ? `<a class="gp-hero" href="${p.href}" target="_blank" rel="noopener" data-title="${p.title}">
+        <img src="${p.hero}" alt="" loading="lazy">
+      </a>` : ""}
+      <div class="gp-body">
+        <p class="gp-desc">${p.logline}</p>
+        ${p.note ? `<p class="gp-note">${p.note}</p>` : ""}
+      </div>
+      ${(p.stills || []).length ? `<p class="gp-strip-label">${p.stillsLabel || "Design"}</p><div class="gp-strip">
+        ${p.stills.map(src => `<div class="gp-shot"><img src="${src}" alt="" loading="lazy"></div>`).join("")}
+      </div>` : ""}
+      <a class="gp-cta" href="${p.href}" target="_blank" rel="noopener" data-title="${p.title}">
+        ${p.cta || "Project description"} <i>↗</i></a>
+    </section>`).join("");
+
+  const rooted = r ? `
+    <section class="gp-film">
+      <header class="gp-head">
+        <span class="gp-idx">${idx()}</span>
+        <h2 class="gp-title">${r.name}</h2>
+        <div class="gp-tags">${[r.type].concat(String(r.meta || "").split(" · ")).concat(r.director ? ["Dir. " + r.director] : []).filter(Boolean).map(tag).join("")}</div>
+      </header>
+      <div class="gp-body">${filmDescHtml(r, "gp-desc")}</div>
+      <div class="gp-stills" data-still-ar="${r.stillRatio}" style="--still-ar:${r.stillRatio}">
+        ${r.stills.map((src, i) => `<button class="gp-still" data-i="${i}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}
+      </div>
+      <button class="gp-cta gp-open-film">Open the film <i>→</i></button>
+    </section>` : "";
+
   els.generativeView.innerHTML = `
     <section class="gp-banner">
       <div class="gp-banner-clips">
         ${GENERATIVE.banner.map(v => frame(v, "gp-banner-clip", "background=1&autoplay=1&loop=1&muted=1&")).join("")}
       </div>
-      <h1 class="gp-banner-title">Generative Projects</h1>
+      <div class="gp-banner-cap">
+        <p class="gp-kicker">Image and video models, used as a camera</p>
+        <h1 class="gp-banner-title">Generative Projects</h1>
+      </div>
     </section>
     <div class="gp-wrap">
-      ${r ? `
-      <section class="gp-film">
-        <header class="gp-film-head">
-          <h2 class="gp-film-title">${r.name}</h2>
-          <div class="gp-film-meta">${[r.type, r.meta, r.director && "Dir. " + r.director].filter(Boolean).join(" · ")}</div>
-        </header>
-        ${filmDescHtml(r, "gp-film-desc")}
-        <div class="gp-stills" data-still-ar="${r.stillRatio}" style="--still-ar:${r.stillRatio}">
-          ${r.stills.map((src, i) => `<button class="gp-still" data-i="${i}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}
-        </div>
-        <button class="gp-open">Open the film ↗</button>
-      </section>` : ""}
-      ${(GENERATIVE.projects || []).map(p => `
-      <section class="gp-film gp-project">
-        <header class="gp-film-head">
-          <h2 class="gp-film-title">${p.title}</h2>
-          <div class="gp-film-meta">${p.meta}</div>
-        </header>
-        <p class="gp-film-desc">${p.logline}</p>
-        <div class="gp-stills gp-stills-4" style="--still-ar:1.7778">
-          ${p.stills.map(src => `<div class="gp-shot"><img src="${src}" alt="" loading="lazy"></div>`).join("")}
-        </div>
-        <a class="gp-open" href="${p.href}" target="_blank" rel="noopener" data-title="${p.title}">Project description ↗</a>
-      </section>`).join("")}
+      ${projects}
+      ${rooted}
       <section class="gp-tests">
-        <h2 class="gp-tests-head">Test footage</h2>
-        ${GENERATIVE.tests.map((t, i) => `
-        <article class="gp-test">
-          ${frame(t, "gp-test-frame", "")}
-          <div class="gp-test-bar">
-            <span class="gp-test-title">${t.title}</span>
-            <span class="gp-test-meta">${t.meta}</span>
-            <button class="gp-prompt-toggle" data-i="${i}" aria-expanded="false">Prompt ↓</button>
-          </div>
-          <pre class="gp-prompt" data-i="${i}" hidden>${t.prompt}</pre>
-        </article>`).join("")}
+        <header class="gp-head">
+          <span class="gp-idx">${idx()}</span>
+          <h2 class="gp-title">Test footage</h2>
+          <div class="gp-tags">${tag("Prompt included")}</div>
+        </header>
+        <div class="gp-test-grid">
+          ${GENERATIVE.tests.map((t, i) => `
+          <article class="gp-test">
+            ${frame(t, "gp-test-frame", "")}
+            <div class="gp-test-bar">
+              <span class="gp-test-title">${t.title}</span>
+              <span class="gp-test-meta">${t.meta}</span>
+              <button class="gp-prompt-toggle" data-i="${i}" aria-expanded="false">Prompt ↓</button>
+            </div>
+            <pre class="gp-prompt" data-i="${i}" hidden>${t.prompt}</pre>
+          </article>`).join("")}
+        </div>
       </section>
     </div>`;
   vimeoWatched = "Generative Projects";
@@ -2592,9 +2622,9 @@ function renderGenerative() {
     track("still-open", { film: "Rooted", still: +btn.dataset.i + 1, from: "generative" });
     openStillLightbox(stills, +btn.dataset.i);
   }));
-  els.generativeView.querySelectorAll("a.gp-open").forEach(a =>
+  els.generativeView.querySelectorAll("a.gp-cta, a.gp-hero").forEach(a =>
     a.addEventListener("click", () => track("project-doc", { project: a.dataset.title })));
-  els.generativeView.querySelector("button.gp-open")?.addEventListener("click", () => {
+  els.generativeView.querySelector(".gp-open-film")?.addEventListener("click", () => {
     const node = r && INDEX.get(r.id);
     if (node) { track("film-open", { film: r.name, from: "generative" }); navigate(node); }
   });

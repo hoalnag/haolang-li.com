@@ -63,7 +63,7 @@ for (const e of blocks("essay")) {
 }
 
 // paths that are real pages of their own, not app routes
-const SKIP = new Set(["/jfk-jfk", "/generative/untitled"]);
+const SKIP = new Set(["/jfk-jfk", "/generative/TsukishiroTakeout"]);
 let written = 0;
 for (const p of pages) {
   if (SKIP.has(p.path)) continue;
